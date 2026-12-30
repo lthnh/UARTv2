@@ -1,0 +1,8 @@
+{
+  "index": [
+    {
+      "dirs": ["rtl", "tb"]
+    }
+  ],
+  "incdirs": ["rtl"]
+}
