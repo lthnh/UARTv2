@@ -1,0 +1,226 @@
+===== PDF PAGE 7 =====
+Table of Contents
+viii Writing Testbenches using SystemVerilog
+Error Types to Look For . . . . . . . . . . . . . . . . . . . . . . . . 91
+Prioritize . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 92
+Design for Verification  . . . . . . . . . . . . . . . . . . . . . . . . . 93
+Directed Testbenches Approach  . . . . . . . . . . . . . . . . 96
+Group into Testcases . . . . . . . . . . . . . . . . . . . . . . . . . . . 96
+From Testcases to Testbenches . . . . . . . . . . . . . . . . . . . 98
+Verifying Testbenches  . . . . . . . . . . . . . . . . . . . . . . . . . . 99
+Measuring Progress  . . . . . . . . . . . . . . . . . . . . . . . . . . 100
+Coverage-Driven Random-Based Approach . . . . . . 101
+Measuring Progress  . . . . . . . . . . . . . . . . . . . . . . . . . . 101
+From Features to Functional Coverage . . . . . . . . . . . 103
+From Features to Testbench  . . . . . . . . . . . . . . . . . . . . 105
+From Features to Generators . . . . . . . . . . . . . . . . . . . 107
+Directed Testcases . . . . . . . . . . . . . . . . . . . . . . . . . . . . 109
+Summary  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .111
+CHAPTER 4 High-Level Modeling 113
+High-Level versus RTL Thinking  . . . . . . . . . . . . . . .113
+Contrasting the Approaches . . . . . . . . . . . . . . . . . . . . 115
+You Gotta Have Style! . . . . . . . . . . . . . . . . . . . . . . . .117
+A Question of Discipline . . . . . . . . . . . . . . . . . . . . . . . 117
+Optimize the Right Thing  . . . . . . . . . . . . . . . . . . . . . . 118
+Good Comments Improve Maintainability . . . . . . . . . 121
+Structure of High-Level Code . . . . . . . . . . . . . . . . . 122
+Encapsulation Hides Implementation Details  . . . . . . 122
+Encapsulating Useful Subprograms . . . . . . . . . . . .
+===== PDF PAGE 16 =====
+What This Book Is About
+Writing Testbenches using SystemVerilog xvii
+These unfamiliar semantics become important in understanding
+what makes a well-implemented and robust testbench and in pro-
+viding the necessary control and monitor features.
+I will also present techniques for applying stimulus and monitoring
+the response of a design, by abstracting the physical-level transac-
+tions into high-level procedures using bus-functional models. The
+architecture of testbenches built around these bus-functional mod-
+els is important to create a layer of abstraction relevant to the func-
+tion being verified and to minimize development and maintenance
+effort. I also show some strategies for making testbenches self-
+checking.
+Creating random testbenches involves more than calling the $ran-
+dom system task. I will show how random stimulus generators,
+built on top of bus-functional models, can be architected and
+designed to be able to produce the desired stimulus patterns. Ran-
+dom generators must be easily externally constrained to increase
+the likelihood that a set of interesting patterns will be generated.
+Transaction-level modeling is another important concept presented
+in this book. It is used to parallelize the implementation and verifi-
+cation of a design and to perform more efficient simulations. A
+transaction-level model must adequately emulate the functionality
+of a design while offering orders of magnitudes in simulation per-
+formance over the RTL model. Striking the correct level of accu-
+racy is key to achieving that performance improvement.
+This book has one large omission: assertions and formal verifica-
+tion. It is not that they are not important. SystemVerilog includes
+constructs and semantics for writing assertions and coverage prop-
+erties using temporal expressio
+===== PDF PAGE 17 =====
+Preface
+xviii Writing Testbenches using SystemVerilog
+WHAT PRIOR KNOWLEDGE YOU SHOULD HAVE
+This book focuses on the functional verification of hardware
+designs using SystemVerilog. I expect the reader to have at least a
+basic knowledge of VHDL, Verilog, OpenVera or e. Ideally, you
+should have experience in writing models and be familiar with run-
+ning a simulation using any of the available VHDL or Verilog sim-
+ulators. There will be no detailed description of language syntax or
+grammar. It may be a good idea to have a copy of a language-
+focused textbook or the SystemVerilog Language Reference Manual
+as a reference along with this book. I do not describe a synthesiz-
+able subset, nor limit the implementation of the verification tech-
+niques to using that subset. Verification is a complex task: The
+power of the SystemVerilog language will be used to its fullest.
+I also expect that you have a basic understanding of digital hard-
+ware design. This book uses several hypothetical designs from var-
+ious application domains (video, datacom, computing, etc.). How
+these designs are actually specified, architected and then imple-
+mented is beyond the scope of this book. The content focuses on the
+specification, architecture, then implementation of the verification
+of these same designs.
+Once you are satisfied with the content of this book and wish to put
+it in practice, I recommend you pick up a copy of the Verification
+Methodology Manual for SystemVerilog1 (VMM). It is a book I co-
+authored and wrote as a series of very specific guidelines on how to
+implement testbenches using SystemVerilog. It uses all of the pow-
+erful concepts introduced here. It also includes a set of base classes
+that implements generic functionality that every testbench needs.
+Why re-invent the wheel? I w
+===== PDF PAGE 18 =====
+Why SystemVerilog?
+Writing Testbenches using SystemVerilog xix
+If you are using this book as a university or college textbook, you
+should focus on Chapter 4 through 6 and Appendix A. If you are a
+junior engineer who has only recently joined a hardware design
+group, you may skip Chapters 3 and 7. But do not forget to read
+them once you have gained some experience.
+Chapters 3 and 6, as well as Appendix A, will be of interest to a
+senior engineer in charge of defining the verification strategy for a
+project. If you are an experienced designer, you may wish to skip
+ahead to Chapter 3. 
+If you have a software background, Chapter 4 and Appendix A may
+seem somewhat obvious. If you have a hardware design and RTL
+coding mindset, Chapters 4 and 7 are probably your best friends. 
+If your responsibilities are limited to managing a hardware verifica-
+tion project, you probably want to concentrate on Chapter 3, Chap-
+ter 6 and Chapter 7.
+WHY SYSTEMVERILOG?
+SystemVerilog is the first truly industry-standard language to cover
+design, assertions, transaction-level modeling and coverage-driven
+constrained random verification.
+VHDL and Verilog
+VHDL and Verilog have shown to be inadequate for verification.
+Their lack of�or poor�support for high-level data types, object
+oriented programming, assertions, functional coverage and declara-
+tive constraints has prompted the creation of specialized languages
+for each or all of these areas. Using separate languages creates inte-
+gration challenges: they may use a different syntax for the same
+concepts, have different semantics, introduce race conditions and
+render the simulation less efficient. SystemVerilog unifies all of
+these areas under a consistent syntax, coherent semantics, with
+minimal race conditions and with global optimization opportuni
+===== PDF PAGE 19 =====
+Preface
+xx Writing Testbenches using SystemVerilog
+ilog, being a superset of Verilog, benefits from the same smooth ini-
+tial learning curve. However�like VHDL�Verilog and
+SystemVerilog provide similar concepts: sequential statements, par-
+allel constructs, structural constructs and the illusion of parallelism.
+These concepts must be learned. Because of its lax requirements,
+Verilog lulls the user into a false sense of security. The user believes
+that he or she knows the language because there are no syntax
+errors or because the simulation results appear to be correct. Over
+time, and as a design grows, race conditions and fragile code struc-
+tures become apparent, forcing the user to learn these important
+concepts. Languages have the same area under the learning curve.
+VHDL�s is steeper but Verilog�s goes on for much longer. Some
+sections in this book take the reader farther down the Verilog learn-
+ing curve.
+SystemVerilog continues in Verilog�s footstep. Does that mean that
+VHDL is dead? Technically, all VHDL capabilities are directly
+available in SystemVerilog. And with the many capabilities avail-
+able in SystemVerilog not available in VHDL, there are no longer
+any technical reasons to use VHDL1. However, that decision is
+never a purely technical one. There will be VHDL legacy code for
+years to come. And companies with large VHDL legacies will con-
+tinue to use it, if only in a co-simulation capacity. There is also an
+effort by the VHDL IEEE Working Group to add these missing
+capabilities to VHDL, known as VHDL-200x. Whether or not you
+wish�or can afford�to wait for a me too language is again a busi-
+ness decision.
+Hardware Verification Languages
+Hardware verification languages (HVLs) are languages that were
+specifically designed to implement testbenches efficiently 
+===== PDF PAGE 20 =====
+Code Examples
+Writing Testbenches using SystemVerilog xxi
+features of a hardware verification language. When using System-
+Verilog, it is no longer necessary to use a separate language for ver-
+ification.
+Making use of the verification features of SystemVerilog involves
+more than simply learning a new syntax. Although one can con-
+tinue to use a Verilog-like directed methodology with SystemVer-
+ilog, using it appropriately requires a shift in the way verification is
+approached and testbenches are implemented. The directed verifi-
+cation strategy used with Verilog is the schematic capture of verifi-
+cation. Using SystemVerilog with a constraint-driven random
+verification strategy is the synthesis of verification. When used
+properly, it is an incredible productivity boost (see Figure 2-16 on
+page 56).
+Does SystemVerilog mean that OpenVera, e and the other propri-
+etary verification and assertion languages are going to die? The
+answer is a definite no. SystemVerilog was created by merging
+donated features and technologies from proprietary languages. It
+did not invent nor create anything new other than integrating these
+features and technologies under a consistent syntax and semantics.
+The objectives of SystemVerilog are to lower the adoption and
+ownership cost of verification tools and to create a broader market-
+place through industry-wide support.
+SystemVerilog accomplishes these objectives by being an industry
+standard. But the problem with industry standards is that they
+remain static while the semiconductor technologies continue to
+advance. SystemVerilog will more than meet the needs of 90 per-
+cent of the users for years to come. But leading edge users, who
+have adopted HVLs years ago and are already pushing their limits,
+will not be satisfied by SystemVerilog for ve
+===== PDF PAGE 21 =====
+Preface
+xxii Writing Testbenches using SystemVerilog
+tally believe that this is a better way to focus the reader�s attention
+on the important point I�m trying to convey. I do not want to bury
+you under pages and pages of complete but dry (and ultimately
+mostly irrelevant) source code.
+FOR MORE INFORMATION
+If you want more information on topics mentioned in this book, you
+will find links to relevant resources in the book-companion Web
+site at the following URL:
+http://janick.bergeron.com/wtb
+In the resources area, you will find links to publicly available utili-
+ties, documents and tools that make the verification task easier. You
+will also find an errata section listing and correcting the errors that
+inadvertently made their way in this edition.1
+ACKNOWLEDGEMENTS
+My wife, Danielle, continued to give this book energy against its
+constant drain. Kyle Smith, my editor, once more gave it form from
+its initial chaos. Hans van der Schoot, Sean Smith and Chris Spear,
+my technical reviewers, gave it light from its stubborn darkness.
+The Wilson Beach, on the shore of Lac St-Jean, made me forget that
+I had just completed another book. And FrameMaker, my word pro-
+cessing software, once more reliably went where no Word had gone
+before!
+I continue to thank the numerous reviewers from the previous two
+editions and readers who have reported errors in the published ver-
+sions, without whom this edition would not have been as good.
+I also thank my employer, Synopsys Inc., for supporting this book-
+writing hobby of mine and for supplying licenses for their VCS�
+simulator.
+1. If you know of a verification-related resource or an error in this book 
+that is not mentioned in the Web site, please let me know via email at 
+janick@bergeron.com. I thank you in advance.
+===== PDF PAGE 22 =====
+Acknowledgements
+Writing Testbenches using SystemVerilog xxiii
+VCS and Vera are trademarks of Synopsys Inc. All other trade-
+marks are the property of their respective owners.

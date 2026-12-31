@@ -1,0 +1,283 @@
+===== PDF PAGE 71 =====
+Verification Technologies
+48 Writing Testbenches using SystemVerilog
+What Does 100 Percent Code Coverage Mean?
+Completeness
+does not imply 
+correctness.
+The short answer is: The entire design implementation was exe-
+cuted. Code coverage indicates how thoroughly your entire verifi-
+cation suite exercises the source code. But it does not provide an
+indication, in any way, about the correctness or completeness of the
+verification suite. Figure 2-15 shows the reconvergence model for
+automatically extracted code coverage metrics. It clearly shows that
+it does not help verify design intent, only that the RTL code, correct
+or not, was fully exercised.
+Results from code coverage should be interpreted with a grain of
+salt. They should be used to help identify corner cases that were not
+exercised by the verification suite or implementation-dependent
+features that were introduced during the implementation. You
+should also determine if the uncovered cases are relevant and
+deserve additional attention, or a consequence of the mindlessness
+of the coverage tool.
+Code coverage 
+lets you know if 
+you are not 
+done.
+Code coverage indicates if the verification task is not complete
+through low coverage numbers. A high coverage number is by no
+means an indication that the job is over. For example, the code in an
+empty module will always be 100 percent covered. If the function-
+ality that ought to be implemented in that module is not verified, all
+testbenches will pass without errors. Code coverag
+===== PDF PAGE 72 =====
+Functional Coverage
+Writing Testbenches using SystemVerilog 49
+FUNCTIONAL COVERAGE
+Did you forget 
+to verify some 
+condition?
+Functional coverage is another technology to help ensure that a bad
+design is not hiding behind passing testbenches. Although this tech-
+nology has been in use at some companies for quite some time, it is
+a recent addition to the arsenal of general-purpose verification
+tools. Functional coverage records relevant metrics (e.g., packet
+length, instruction opcode, buffer occupancy level) to ensure that
+the verification process has exercised the design through all of the
+interesting values. Whereas code coverage measures how much of
+the implementation has been exercised, functional coverage mea-
+sures how much of the original design specification has been exer-
+cised.
+It complements 
+code coverage.
+High functional coverage does not necessarily correlate with high
+code coverage. Whereas code coverage is concerned with recording
+the mechanics of code execution, functional coverage is concerned
+with the intent or purpose of the implemented function. For exam-
+ple, the decoding of a CPU instruction may involve separate case
+statements for each field in the opcode. Each case statement may be
+100 percent code-covered due to combinations of field values from
+previously decoded opcodes. However, the particular combination
+involved in decoding a specific CPU instruction may not have been
+exercised.
+It will detect 
+errors of omis-
+sion.
+Sample 2-12 shows a case stat
+===== PDF PAGE 73 =====
+Verification Technologies
+50 Writing Testbenches using SystemVerilog
+It must be manu-
+ally defined.
+Code coverage was quickly adopted into verification processes
+because of its low adoption cost. It requires very little additional
+action from the user: usually the specification of an additional com-
+mand-line option when compiling your code. Functional coverage,
+because it is a measure of values deemed to be interesting and rele-
+vant, must be manually specified. Since relevance and interest are
+qualities that are extracted from the intent of the design, functional
+coverage is not something that can be automatically extracted from
+the RTL source code. Your functional coverage metrics will be only
+as good as what you implement.
+Metrics are col-
+lected at runtime 
+and graded.
+Like code coverage, functional coverage metrics are collected at
+runtime, during a simulation run. The values from individual runs
+are collected into a database or separate files. The functional cover-
+age metrics from these separate runs are then merged for offline
+analysis. The marginal coverage of individual runs can then be
+graded to identify which runs contributed the most toward the over-
+all functional coverage goal. These runs are then given preference
+in the regression suite, while pruning runs that did not significantly
+contribute to the objective.
+Coverage data 
+can be used at 
+runtime.
+SystemVerilog provides a set of predefined methods that let a test-
+bench dynamically query a particular funct
+===== PDF PAGE 74 =====
+Functional Coverage
+Writing Testbenches using SystemVerilog 51
+Coverage Points
+Did I generate 
+all interesting 
+and relevant val-
+ues?
+A coverage point is the sampling of an individual scalar value or
+expression. The objective of a coverage point is to ensure that all
+interesting and relevant values have been observed in the sampled
+value or expression. Examples of coverage points include, but are
+not limited to, packet length, instruction opcode, interrupt level, bus
+transaction termination status, buffer occupancy level, bus request
+patterns and so on.
+Define what to 
+sample.
+It is extremely easy to record functional coverage and be inundated
+with vast amounts of coverage data. But data is not the same thing
+as information. You must restrict coverage to only (but all!) values
+that will indicate how thoroughly your design has been verified. For
+example, measuring the value of the read and write pointers in a
+FIFO is fine if you are concerned about the full utilization of the
+buffer space and wrapping around of the pointer values. But if you
+are interested in the FIFO occupancy level (Was it ever empty? Was
+it ever full? Did it overflow?), you should measure and record the
+difference between the pointer values.
+Define where to 
+sample it.
+Next, you must decide where in your testbench or design is the
+measured value accurate and relevant. For example, you can sam-
+ple the opcode of an instruction at several places: at the output of
+the code generator, at the interface of the p
+===== PDF PAGE 75 =====
+Verification Technologies
+52 Writing Testbenches using SystemVerilog
+sampling will decrease simulation performance and consume data-
+base resources without contributing additional information. 
+The sampled data must also be stable so race conditions must be
+avoided between the sampled data and the sampling event (see
+“Read/Write Race Conditions” on page 177). To reduce the proba-
+bility that a transient value is being sampled, functional coverage in
+SystemVerilog can be sampled at the end of the simulation cycle,
+before time is about to advance (see “The Simulation Cycle” on
+page 163) when the strobe option is used. 
+Define why it is 
+covered.
+If functional coverage is supposed to measure interesting and rele-
+vant values, it is necessary to define what makes those values so
+interesting and relevant. For example, measuring the functional
+coverage of a 32-bit address will yield over 4 billion “interesting
+and relevant” values. Not all values are created equal—but most
+are. Values may be numerically different but functionally equiva-
+lent. By identifying those functionally equivalent values into a sin-
+gle bin, you can reduce the number of interesting and relevant
+values to a more manageable size. For example, based on the
+decoder architecture, addresses 0x00000001 through 0x7FFFFFFF
+and addresses 0x80000000 through 0x8FFFFFFE are functionally
+equivalent, reducing the number of relevant and interesting values
+to 4 bins (min, 1 to mid, mid to max-1, max).
+It can detect 
+invalid 
+===== PDF PAGE 76 =====
+Functional Coverage
+Writing Testbenches using SystemVerilog 53
+For this enumeration to be possible, the total number of bins for a
+coverage point must be relatively small. For example, it is practi-
+cally impossible to fill the coverage for a 32-bit value without
+broad bins. The number of holes will be likely in the millions, mak-
+ing enumeration impossible. You should strive to limit the number
+of possible bins as much as possible.
+Cross Coverage
+Did I generate 
+all interesting 
+combinations of 
+values?
+Whereas coverage points are concerned with individual scalar val-
+ues, cross coverage measures the presence or occurrence of combi-
+nations of values. It helps answer questions like, “Did I inject a
+corrupted packet on all ports?” “Did we execute all combinations of
+opcodes and operand modes?” and “Did this state machine visit
+each state while that buffer was full, not empty and empty?” Cross
+coverage can involve more than two coverage points. However, the
+number of possible bins grows factorially with the number of
+crossed points.
+Similar to cover-
+age points.
+Mechanically, cross coverage is identical to coverage points. Spe-
+cific values are sampled at specific locations at specific points in
+time with specific value bins. The only difference is that two or
+more values are sampled instead of one. To ensure that crossed val-
+ues are consistent, they must all be sampled at the same time. In
+SystemVerilog, only coverage points specified within the same cov-
+ergroup can be cros
+===== PDF PAGE 77 =====
+Verification Technologies
+54 Writing Testbenches using SystemVerilog
+in time with specific bins. The only difference is that a sample is
+said to have occurred in a bin after two or more consecutive cover-
+age point samples instead of one. The other difference is that transi-
+tions can overlap, hence two transition samples may be composed
+of the same coverage point sample.
+Similar to FSM 
+path coverage.
+Conceptually, transition coverage is identical to FSM path coverage
+(see “FSM Coverage” on page 46). Both record the consecutive
+values at a particular location of the design (for example, a state
+register), and both compare against the possible set of paths. But
+unlike FSM coverage tools, which are limited to state registers in
+RTL code, transition coverage can be applied to any coverage
+points in testbenches and the design under verification.
+Transition cov-
+erage reflects 
+intent.
+Because transition coverage is manually specified from the intent
+of the design or the implementation, it provides a true independent
+path to verifying the correctness of the design and the completeness
+of the verification. It can detect invalid transitions as well as specify
+transitions that may be missing from the implementation of the
+design.
+What Does 100 Percent Functional Coverage Mean?
+It indicates com-
+pleteness of the 
+test suite, not 
+correctness.
+Functional coverage indicates which interesting and relevant condi-
+tions were verified. It provides an indication of the thoroughness of
+the i
+===== PDF PAGE 126 =====
+Coverage-Driven Random-Based Approach
+Writing Testbenches using SystemVerilog 103
+erage you have achieved. If the RTL model is not available on time
+(and it never is), how can you debug your self-checking random
+testbench? How can you show that the verification team is making
+progress towards its functional coverage goals? The easy answer is
+to start writing testcases as directed pseudo-random testbenches
+that implicitly fill functional coverage points. That puts you back
+on the staircase curve. A better approach is to stage the RTL deliv-
+ery to enable simulations as early as possible and to use a transac-
+tion-level model of the design under verification. For more details
+on transaction-level models, see “Transaction-Level Models” on
+page 333.
+From Features to Functional Coverage
+Start with func-
+tional coverage.
+In a coverage-driven approach, functional coverage is used to iden-
+tify which testcases were executed instead of explicitly coding
+those testcases. Thus, it is important to implement functional cover-
+age models and collect functional coverage measurements right
+from the start. Functional coverage is not like code coverage. The
+latter is often added to the verification process toward the end to
+measure how thoroughly the code is being exercised and to identify
+implementation code that was not exercised. Functional coverage is
+used from the beginning of the project to record which testcases
+and conditions were automatically created by the random generator.
+If you a
+===== PDF PAGE 127 =====
+The Verification Plan
+104 Writing Testbenches using SystemVerilog
+tance of holes toward the end of the project as you subconsciously
+justify your progress against the looming deadline. Sample 3-5
+describes the functional coverage goals for each of the functional
+coverage points identified in Sample 3-4. Different features may
+use the same coverage point but imply a broader goal.
+Understand the 
+complexity of 
+the goal.
+Don’t make your goal more accurate or precise than it needs to be.
+The more coverage point bins that must be filled to meet your goal,
+the more work it is going to be. With cross-coverage, the number of
+bins that must be filled grows exponentially. For example, it is not
+realistic to attempt to cover all possible values for a 32-bit address
+for both read and write cycles: That is over 8 billion values. Define
+bins for equivalent values or combinations of values to minimize
+the number of samples required to meet your goal. Functional cov-
+erage tools have a practical limit on the total number of bins that
+must be filled to provide a measure of the coverage.
+Question,
+reduce, inform.
+It is very easy to collect a large number of functional coverage met-
+rics. But the more functional coverage data you have, the harder it
+becomes to analyze the results. Always question the relevance of a
+functional coverage point. If you start to ignore some coverage
+point reports or are not looking forward to the next report, you
+should probably not collect it. There is a fundament

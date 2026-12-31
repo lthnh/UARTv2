@@ -1,0 +1,262 @@
+
+====================================================================================================
+BOOK: Logic Design and Verification Using System Verilog (Donald Thomas) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+(no PDF outline; text TOC extract below)
+
+====================================================================================================
+BOOK: RTL Modeling with SystemVerilog for Simulation and Synthesis using SystemVerilog for ASIC and FPGA design (Stuart Sutherland) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+[p1] Title page
+[p2] Other books authored or co-authored by Stuart Sutherland
+[p5] Dedication
+[p6] About the Author
+[p7] Table of Contents
+  [p15] List of Examples
+  [p18] List of Figures
+  [p21] Foreword
+  [p23] Preface
+[p28] Chapter 1 SystemVerilog Simulation and Synthesis
+  [p28] 1.1 Verilog and SystemVerilog � a brief history
+  [p33] 1.2 RTL and gate-level modeling
+  [p39] 1.3 Defining an RTL synthesis subset of SystemVerilog
+  [p39] 1.4 Modeling for ASICs and FPGAs
+  [p44] 1.5 SystemVerilog simulation
+  [p58] 1.6 Digital synthesis
+  [p62] 1.7 SystemVerilog lint checkers
+  [p63] 1.8 Logic Equivalence Checkers
+  [p64] 1.9 Summary
+[p65] Chapter 2 RTL Modeling Fundamentals
+  [p65] 2.1 Modules and procedural blocks
+  [p66] 2.2 SystemVerilog language rules
+  [p78] 2.3 Modules
+  [p80] 2.4 Modules instances and hierarchy
+  [p85] 2.5 Summary
+[p86] Chapter 3 Net and Variable types
+  [p86] 3.1 Four-state data values
+  [p87] 3.2 Literal values (numbers)
+  [p91] 3.3 Types and data types
+  [p92] 3.4 Variable types
+  [p101] 3.5 Net types
+  [p109] 3.6 Port declarations
+  [p114] 3.7 Unpacked arrays of nets and variables
+  [p118] 3.8 Parameter constants
+  [p124] 3.9 Const variables
+  [p124] 3.10 Summary
+[p126] Chapter 4 User-defined Types and Packages
+  [p126] 4.1 User-defined types
+  [p127] 4.2 SystemVerilog packages
+  [p137] 4.3 The $unit declaration space
+  [p139] 4.4 Enumerated types
+  [p149] 4.5 Structures
+  [p156] 4.6 Unions
+  [p161] 4.7 Using arrays with structures and unions
+  [p164] 4.8 Summary
+[p165] Chapter 5 RTL Expression Operators
+  [p166] 5.1 Operator expression rules
+  [p170] 5.2 Concatenate and replicate operators
+  [p174] 5.3 Conditional (ternary) operator
+  [p177] 5.4 Bitwise operators
+  [p182] 5.5 Reduction operators
+  [p184] 5.6 Logical operators
+  [p188] 5.7 Comparison operators (equality and relational)
+  [p192] 5.8 Case equality (identity) operators
+  [p195] 5.9 Set membership (inside) operator
+  [p197] 5.10 Shift operators
+  [p205] 5.11 Streaming operators (pack and unpack)
+  [p208] 5.12 Arithmetic operators
+  [p213] 5.13 Increment and decrement operators
+  [p220] 5.14 Assignment operators
+  [p222] 5.15 Cast operators and type conversions
+  [p233] 5.16 Operator precedence
+  [p234] 5.17 Summary
+[p235] Chapter 6 RTL Programming Statements
+  [p235] 6.1 System Verilog procedural blocks
+  [p240] 6.2 Decision statements
+  [p252] 6.3 Looping statements
+  [p263] 6.4 Jump statements
+  [p266] 6.5 No-op statement
+  [p267] 6.6 Functions and tasks in RTL modeling
+  [p273] 6.7 Summary
+[p274] Chapter 7 Modeling Combinational Logic
+  [p275] 7.1 Continuous assignments (Boolean expressions)
+  [p279] 7.2 The always and alw ayscom b procedures
+  [p286] 7.3 Using functions to represent combinational logic
+  [p288] 7.4 Combinational logic decision priority
+  [p294] 7.5 Summary
+[p296] Chapter 8 Modeling Sequential Logic
+  [p297] 8.1 RTL models of flip-flops and registers
+  [p322] 8.2 Modeling Finite State Machines (FSMs)
+  [p340] 8.3 M odeling memory devices such as RAMs
+  [p345] 8.4 Summary
+[p346] Chapter 9 Modeling Latches and Avoiding Unintentional Latches
+  [p346] 9.1 Modeling Latches
+  [p350] 9.2 Unintentional latch inference
+  [p352] 9.3 Avoiding latches in intentionally incomplete decisions
+  [p376] 9.4 Summary
+[p377] Chapter 10 Modeling Communication Buses � Interface Ports
+  [p378] 10.1 Interface port concepts
+  [p388] 10.2 Using interfaces as module ports
+  [p389] 10.3 Interface modports
+  [p394] 10.4 Interface methods (tasks and functions)
+  [p398] 10.5 Interface procedural code
+  [p400] 10.6 Parameterized interfaces
+  [p401] 10.7 Synthesizing interfaces
+  [p404] 10.8 Summary
+[p405] Appendix A Best Practice Coding Guidelines
+  [p405] Chapter 1: SystemVerilog Simulation and Synthesis
+  [p405] Chapter 2: RTL Modeling Fundamentals
+  [p405] Chapter 3: Net and Variable types
+  [p406] Chapter 4: User-defined Types and Packages
+  [p406] Chapter 5: RTL Expression Operators
+  [p407] Chapter 6: RTL Programming Statements
+  [p408] Chapter 7: Modeling Combinational Logic
+  [p408] Chapter 8: Modeling Sequential Logic
+  [p409] Chapter 9: Modeling Latches and Avoiding Unintentional Latches
+  [p410] Chapter 10: Modeling Communication Buses � Interface Ports
+[p411] Appendix B SystemVerilog Reserved Keywords
+  [p411] B.1 All SystemVerilog-2012 reserved keywords
+  [p413] B.2 Verilog-1995 reserved keywords
+  [p414] B.3 Verilog-2001 reserved keywords
+  [p414] B.4 Verilog-2005 reserved keywords
+  [p415] B.5 SystemVerilog-2005 reserved keywords
+  [p416] B.6 SystemVerilog-2009 reserved keywords
+  [p416] B.7 SystemVeriIog-2012 reserved keywords
+  [p416] B.8 SystemVeriIog-2017 reserved keywords
+[p417] Appendix C X Optimism and X Pessimism in RTL Models
+  [p418] C.1 Introducing My X
+  [p419] C.2 How did my one (or zero) become my X?
+  [p423] C.3 An optimistic X � is that good or bad?
+  [p435] C.4 A pessimistic X � is that any better?
+  [p444] C.5 Eliminating my X by using 2-state simulation
+  [p446] C.6 Eliminating some of my X with 2-state data types
+  [p448] C.7 Breaking the rules� simulator-specific X-propagation options
+  [p449] C.8 Changing the rules � A SystemVerilog enhancement wish list
+  [p450] C.9 Detecting and stopping my X at the door
+  [p452] C.10 Minimizing problems with my X
+  [p454] C.11 Conclusions
+  [p455] C.12 Acknowledgments
+  [p456] C.13 References
+[p457] Appendix D Additional Resources
+  [p457] Books
+  [p458] Conference papers
+[p460] Index
+
+====================================================================================================
+BOOK: SystemVerilog for Design Second Edition A Guide to Using SystemVerilog for Hardware Design and Modeling (Stuart Sutherland, Simon Davidmann etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+(no PDF outline; text TOC extract below)
+  1 3
+  22805 SW 92nd Place
+  9  8  7  6  5  4  3  2
+  Table of Contents
+  Chapter 1: Introduction to SystemVerilog...............................................................1
+  1.1 SystemVerilog origins.......................................................................................................1
+  1.1.1 Generations of the SystemVerilog standard.......................................................2
+  1.1.2 Donations to SystemVerilog ..............................................................................4
+  1.2 Key SystemVerilog enhancements for hardware design...................................................5
+  1.3 Summary ...........................................................................................................................6
+  Chapter 2: SystemVerilog Declaration Spaces ........................................................7
+  2.1 Packages ...........................................................................................................................8
+  2.1.1 Package definitions ............................................................................................9
+  2.1.2 Referencing package contents..........................................................................10
+  2.1.3 Synthesis guidelines .........................................................................................14
+  2.2 $unit compilation-unit declarations.................................................................................14
+  2.2.1 Coding guidelines.............................................................................................17
+  2.2.2 SystemVerilog identifier search rules ..............................................................17
+  2.2.3 Source code order.............................................................................................17
+  2.2.4 Coding guidelines for importing packages into $unit ......................................19
+  2.2.5 Synthesis guidelines .........................................................................................25
+  2.3 Declarations in unnamed statement blocks .....................................................................26
+  2.3.1 Local variables in unnamed blocks ..................................................................27
+  2.4 Simulation time units and precision ................................................................................28
+  2.4.1 Verilog�s timescale directive............................................................................28
+  2.4.2 Time values with time units .............................................................................30
+  2.4.3 Scope-level time unit and precision .................................................................31
+  2.4.4 Compilation-unit time units and precision.......................................................32
+  2.5 Summary .........................................................................................................................34
+  Chapter 3: SystemVerilog Literal Values and Built-in Data Types.....................37
+  3.1 Enhanced literal value assignments.................................................................................38
+  3.2 �define enhancements ......................................................................................................39
+  3.2.1 Macro argument substitution within strings.....................................................39
+  3.2.2 Constructing identifier names from macros.....................................................41
+  3.3 SystemVerilog variables..................................................................................................42
+  3.3.1 Object types and data types..............................................................................42
+  3.3.2 SystemVerilog 4-state variables.......................................................................43
+  3.3.3 SystemVerilog 2-state variables.......................................................................44
+  3.3.4 Explicit and implicit variable and net data types .............................................47
+  3.3.5 Synthesis guidelines .........................................................................................48
+  3.4 Using 2-state types in RTL models .................................................................................48
+  3.4.1 2-state type characteristics ...............................................................................49
+  3.4.2 2-state types versus 2-state simulation.............................................................49
+  3.4.3 Using 2-state types with case statements .........................................................51
+  3.5 Relaxation of type rules...................................................................................................52
+  3.6 Signed and unsigned modifiers .......................................................................................55
+  3.7 Static and automatic variables.........................................................................................56
+  3.7.1 Static and automatic variable initialization ......................................................59
+  3.7.2 Synthesis guidelines for automatic variables ...................................................60
+  3.7.3 Guidelines for using static and automatic variables.........................................61
+  3.8 Deterministic variable initialization ................................................................................61
+  3.8.1 Initialization determinism ................................................................................61
+  3.8.2 Initializing sequential logic asynchronous inputs ............................................65
+  3.9 Type casting ....................................................................................................................67
+  3.9.1 Static (compile time) casting............................................................................67
+  3.9.2 Dynamic casting...............................................................................................69
+  3.9.3 Synthesis guidelines .........................................................................................70
+  3.10 Constants .........................................................................................................................71
+  3.11 Summary .........................................................................................................................72
+  Chapter 4: SystemVerilog User-Defined and Enumerated Types .......................75
+  4.1 User-defined types...........................................................................................................75
+  4.1.1 Local typedef definitions..................................................................................76
+  4.1.2 Shared typedef definitions................................................................................76
+  4.1.3 Naming convention for user-defined types ......................................................78
+  4.2 Enumerated types ............................................................................................................79
+  4.2.1 Enumerated type label sequences.....................................................................83
+  4.2.2 Enumerated type label scope............................................................................83
+  4.2.3 Enumerated type values ...................................................................................84
+  4.2.4 Base type of enumerated types.........................................................................85
+  4.2.5 Typed and anonymous enumerations...............................................................86
+  4.2.6 Strong typing on enumerated type operations..................................................86
+  4.2.7 Casting expressions to enumerated types.........................................................88
+  4.2.8 Special system tasks and methods for enumerated types.................................89
+  4.2.9 Printing enumerated types................................................................................92
+  4.3 Summary .........................................................................................................................93
+  Chapter 5: SystemVerilog Arrays, Structures and Unions ..................................95
+  5.1 Structures.........................................................................................................................96
+  5.1.1 Structure declarations.......................................................................................97
+  5.1.2 Assigning values to structures..........................................................................98
+  5.1.3 Packed and unpacked structures.....................................................................101
+  5.1.4 Passing structures through ports.....................................................................104
+  5.1.5 Passing structures as arguments to tasks and functions .................................105
+  5.1.6 Synthesis guidelines .......................................................................................105
+  5.2 Unions ...........................................................................................................................105
+  5.2.1 Unpacked unions............................................................................................106
+  5.2.2 Tagged unions ................................................................................................108
+  5.2.3 Packed unions.................................................................................................109
+  5.2.4 Synthesis guidelines .......................................................................................111
+  5.2.5 An example of using structures and unions ...................................................111
+  5.3 Arrays ............................................................................................................................113
+  5.3.1 Unpacked arrays.............................................................................................113
+  5.3.2 Packed arrays .................................................................................................116
+  5.3.3 Using packed and unpacked arrays ................................................................118
+  5.3.4 Initializing arrays at declaration.....................................................................119
+  5.3.5 Assigning values to arrays .............................................................................121
+  5.3.6 Copying arrays ...............................................................................................123
+  5.3.7 Copying arrays and structures using bit-stream casting.................................124
+  5.3.8 Arrays of arrays..............................................................................................125
+  5.3.9 Using user-defined types with arrays.............................................................126
+  5.3.10 Passing arrays through ports and to tasks and functions................................127
+  5.3.11 Arrays of structures and unions......................................................................128
+  5.3.12 Arrays in structures and unions......................................................................128
+  5.3.13 Synthesis guidelines .......................................................................................128
+  5.3.14 An example of using arrays............................................................................129
+  5.4 The foreach array looping construct..............................................................................130
+  5.5 Array querying system functions ..................................................................................132
+  5.6 The $bits �sizeof� system function ...............................................................................134
+  5.7 Dynamic arrays, associative arrays, sparse arrays and strings ......................................135
+  5.8 Summary .......................................................................................................................136
+  Chapter 6: SystemVerilog Procedural Blocks, Tasks and Functions ................137
+  6.1 Verilog general purpose always procedural block ........................................................138
+  6.2 SystemVerilog specialized procedural blocks...............................................................142
+  6.2.1 Combinational logic procedural blocks .........................................................142
+  6.2.2 Latched logic procedural blocks ....................................................................150
+  6.2.3 Sequential logic procedural blocks ................................................................152
+
+[657 more lines in file. Use offset=261 to continue.]

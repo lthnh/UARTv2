@@ -1,0 +1,258 @@
+#### Verification Methodology Manual for SystemVerilog.pdf
+=== p 7 len 1237
+Verification Methodology Manual for SystemVerilog vii
+CONTENTS
+Foreword v
+Preface xiii
+How this Book is Structured . . . . . . . . . . . . . . . . . . . xiii
+How to Read this Book . . . . . . . . . . . . . . . . . . . . . . . . xv
+For More Information . . . . . . . . . . . . . . . . . . . . . . . . xvi
+Acknowledgements  . . . . . . . . . . . . . . . . . . . . . . . . . xvi
+CHAPTER 1 Introduction 1
+Verification Productivity  . . . . . . . . . . . . . . . . . . . . . . . 2
+Increasing Productivity . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+Verification Components  . . . . . . . . . . . . . . . . . . . . . . . 4
+Interface-Based Design . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Design for Verification . . . . . . . . . . . . . . . . . . . . . . . . . 6
+The Benefit of Assertions  . . . . . . . . . . . . . . . . . . . . . . . . 7
+Methodology Implementation  . . . . . . . . . . . . . . . . . . . 8
+Methodology Adoption  . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Basic Coding Guidelines  . . . . . . . . . . . . . . . . . . . . . . . 12
+Definition of Terms . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+=== p 8 len 2556
+viii Verification Methodology Manual for SystemVerilog
+CHAPTER 2 Verification Planning 17
+Planning Process . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Functional Verification Requirements  . . . . . . . . . . . . . 18
+Verification Environment Requirements . . . . . . . . . . . . 22
+Verification Implementation Plan . . . . . . . . . . . . . . . . . 29
+Response Checking  . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Embedded Monitors  . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+Assertions  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+Accuracy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+Scoreboarding . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+Reference Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+Offline Checking . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+CHAPTER 3 Assertions 43
+Specifying Assertions . . . . . . . . . . . . . . . . . . . . . . . . . 44
+Assertion Language Primer  . . . . . . . . . . . . . . . . . . . . . 46
+Assertions on Internal DUT Signals . . . . . . . . . . . . . . 50
+Assertions on External Interfaces . . . . . . . . . . . . . . . . 59
+Assertion Coding Guidelines  . . . . . . . . . . . . . . . . . . . 63
+Coverage Properties . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+Reusable Assertion-Based Checkers  . . . . . . . . . . . . . 77
+Simple Checkers  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 78
+Assertion-Based Verification IP  . . . . . . . . . . . . . . . . . . 86
+Architecture of Assertion-Based IP . . . . . . . . . . . . . . . . 90
+Documentation and Release Items  . . . . . . . . . . . . . . . . 99
+Qualification of Assertions . . . . . . . . . . . . . . . . . . . . 100
+Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 102
+CHAPTER 4 Testbench Infrastructure 103
+Testbench Architecture . . . . . . . . . . . . . . . . . . . . . . . 104
+Signal Layer  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 107
+Command Layer  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 116
+Functional Layer  . . . . . . . . . . . . . . . . . . . . . . . . . . . . 118
+Scenario Layer  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 122
+Test Layer  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 123
+Simulation Control . . . . . . . . . . . . . . . . . . . . . . . . . . 124
+=== p 9 len 2799
+Verification Methodology Manual for SystemVerilog ix
+OOP Primer: Virtual Methods  . . . . . . . . . . . . . . . . . . 126
+Message Service  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 134
+Data and Transactions  . . . . . . . . . . . . . . . . . . . . . . . 140
+Class Properties/Data Members . . . . . . . . . . . . . . . . . 143
+Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 154
+Constraints  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 157
+Transactors  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 161
+Physical-Level Interfaces  . . . . . . . . . . . . . . . . . . . . . . 169
+Transaction-Level Interfaces  . . . . . . . . . . . . . . . . . . 171
+Completion and Response Models  . . . . . . . . . . . . . . . 176
+In-Order Atomic Execution Model  . . . . . . . . . . . . . . . 177
+Out-of-Order Atomic Execution Model  . . . . . . . . . . . 182
+Non-Atomic Transaction Execution  . . . . . . . . . . . . . . 185
+Passive Response  . . . . . . . . . . . . . . . . . . . . . . . . . . . . 189
+Reactive Response . . . . . . . . . . . . . . . . . . . . . . . . . . . . 192
+Timing Interface . . . . . . . . . . . . . . . . . . . . . . . . . . . . 195
+Callback Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . 198
+Ad-Hoc Testbenches . . . . . . . . . . . . . . . . . . . . . . . . . 201
+Legacy Bus-Functional Models  . . . . . . . . . . . . . . . . 206
+VMM-Compliance Upgrade . . . . . . . . . . . . . . . . . . . . 206
+VMM-Compliant Interface  . . . . . . . . . . . . . . . . . . . . . 207
+Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 210
+CHAPTER 5 Stimulus And Response 211
+Generating Stimulus . . . . . . . . . . . . . . . . . . . . . . . . . 211
+Random Stimulus  . . . . . . . . . . . . . . . . . . . . . . . . . . . . 213
+OOP Primer: Factory Pattern  . . . . . . . . . . . . . . . . . . 217
+Directed Stimulus  . . . . . . . . . . . . . . . . . . . . . . . . . . . . 219
+Generating Exceptions  . . . . . . . . . . . . . . . . . . . . . . . . 221
+Embedded Stimulus . . . . . . . . . . . . . . . . . . . . . . . . . . . 226
+Controlling Random Generation  . . . . . . . . . . . . . . . 227
+Atomic Generation  . . . . . . . . . . . . . . . . . . . . . . . . . . . 231
+Scenario Generation . . . . . . . . . . . . . . . . . . . . . . . . . . 232
+Multi-Stream Generation  . . . . . . . . . . . . . . . . . . . . . . 236
+State-Dependent Generation . . . . . . . . . . . . . . . . . . . . 238
+Which Type of Generator to Use? . . . . . . . . . . . . . . . . 244
+Self-Checking Structures  . . . . . . . . . . . . . . . . . . . . . 246
+Scoreboarding . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 249
+Integration with the Transactors  . . . . . . . . . . . . . . . . 253
+=== p 10 len 2407
+x Verification Methodology Manual for SystemVerilog
+Dealing with Exceptions . . . . . . . . . . . . . . . . . . . . . . . 255
+Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 257
+CHAPTER 6 Coverage-Driven Verification 259
+Coverage Metrics  . . . . . . . . . . . . . . . . . . . . . . . . . . . 260
+Coverage Models  . . . . . . . . . . . . . . . . . . . . . . . . . . . 261
+Structural Coverage Modeling . . . . . . . . . . . . . . . . . . 262
+Functional Coverage Modeling  . . . . . . . . . . . . . . . . . 263
+Functional Coverage Analysis  . . . . . . . . . . . . . . . . . . 265
+Coverage Grading  . . . . . . . . . . . . . . . . . . . . . . . . . . . 266
+Functional Coverage Implementation  . . . . . . . . . . . 266
+Coverage Groups  . . . . . . . . . . . . . . . . . . . . . . . . . . . . 268
+Coverage Properties . . . . . . . . . . . . . . . . . . . . . . . . . . 276
+Feedback Mechanisms  . . . . . . . . . . . . . . . . . . . . . . . 277
+Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 280
+CHAPTER 7 Assertions for Formal Tools 281
+Model Checking and Assertions . . . . . . . . . . . . . . . . 282
+Assertions on Data  . . . . . . . . . . . . . . . . . . . . . . . . . . 292
+Without Local Variables  . . . . . . . . . . . . . . . . . . . . . . . 293
+With Local Variables . . . . . . . . . . . . . . . . . . . . . . . . . . 297
+Compatibility with Formal Tools  . . . . . . . . . . . . . . . . 302
+Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 303
+CHAPTER 8 System-Level Verification 305
+Extensible Verification Components  . . . . . . . . . . . . 306
+XVC Architecture  . . . . . . . . . . . . . . . . . . . . . . . . . . . . 306
+Implementing XVCs  . . . . . . . . . . . . . . . . . . . . . . . . . . 309
+Implementing Actions . . . . . . . . . . . . . . . . . . . . . . . . . 311
+XVC Manager  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 316
+Predefined XVC Manager . . . . . . . . . . . . . . . . . . . . . . 317
+System-Level Verification Environments . . . . . . . . . 319
+Block Interconnect Infrastructure Verification . . . . . . 323
+Basic Integration Verification . . . . . . . . . . . . . . . . . . . 326
+Low-Level System Functional Verification . . . . . . . . . 328
+System Validation Verification  . . . . . . . . . . . . . . . . . . 329
+Verifying Transaction-Level Models  . . . . . . . . . . . . 332
+=== p 11 len 2608
+Verification Methodology Manual for SystemVerilog xi
+Transaction-Level Interface  . . . . . . . . . . . . . . . . . . . . 334
+Hardware-Assisted Verification  . . . . . . . . . . . . . . . . 336
+Peripheral Test Block Structure  . . . . . . . . . . . . . . . . . 339
+Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 342
+CHAPTER 9 Processor Integration Verification 343
+Software Test Environments . . . . . . . . . . . . . . . . . . . 343
+Basic Software Integration Verification  . . . . . . . . . . . 345
+Full System Verification Environment  . . . . . . . . . . . . 346
+Structure of Software Tests . . . . . . . . . . . . . . . . . . . . 349
+Test Actions  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 354
+Compilation Process . . . . . . . . . . . . . . . . . . . . . . . . . . 359
+Running Tests  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 361
+Bootstrap . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 363
+Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 364
+APPENDIX A VMM Standard Library Specification 365
+vmm_env  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 365
+ vmm_log  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 368
+vmm_log_msg . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 378
+vmm_log_format . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 379
+vmm_log_callbacks . . . . . . . . . . . . . . . . . . . . . . . . . . . 381
+vmm_data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 383
+vmm_channel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 387
+vmm_broadcast . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 397
+vmm_scheduler . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 401
+vmm_scheduler_election . . . . . . . . . . . . . . . . . . . . . . . 404
+vmm_notify  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 405
+vmm_notification  . . . . . . . . . . . . . . . . . . . . . . . . . . . . 409
+vmm_xactor  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 411
+vmm_xactor_callbacks  . . . . . . . . . . . . . . . . . . . . . . . . 415
+vmm_atomic_gen . . . . . . . . . . . . . . . . . . . . . . . . . . . 415
+<class_name>_atomic_gen_callbacks . . . . . . . . . . . . 418
+vmm_scenario_gen . . . . . . . . . . . . . . . . . . . . . . . . . . 418
+<class_name>_scenario . . . . . . . . . . . . . . . . . . . . . . . 421
+<class_name>_atomic_scenario  . . . . . . . . . . . . . . . . 424
+<class_name>_scenario_election  . . . . . . . . . . . . . . . 425
+=== p 12 len 1721
+xii Verification Methodology Manual for SystemVerilog
+<class_name>_scenario_gen_callbacks  . . . . . . . . . . 426
+APPENDIX B VMM Checker Library 429
+OVL-Equivalent Checkers (SVL)  . . . . . . . . . . . . . . 429
+Advanced Checkers  . . . . . . . . . . . . . . . . . . . . . . . . . 434
+APPENDIX C XVC Standard Library Specification 439
+xvc_manager . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 439
+xvc_xactor  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 440
+xvc_action . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 442
+vmm_xvc_manager  . . . . . . . . . . . . . . . . . . . . . . . . . 444
+Notifications  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 444
+File Structure  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 445
+Commands  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 447
+APPENDIX D Software Test Framework 459
+Basic Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 459
+System Descriptor  . . . . . . . . . . . . . . . . . . . . . . . . . . 460
+Peripheral Descriptor . . . . . . . . . . . . . . . . . . . . . . . . . 460
+Interrupt Descriptor  . . . . . . . . . . . . . . . . . . . . . . . . . . 463
+DMA Channel Descriptor . . . . . . . . . . . . . . . . . . . . . . 464
+Test Actions  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 465
+Low-Level Services  . . . . . . . . . . . . . . . . . . . . . . . . . 470
+Cache Lockdown . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 474
+Interrupt Controller  . . . . . . . . . . . . . . . . . . . . . . . . . . 475
+Software-XVC Connectivity  . . . . . . . . . . . . . . . . . . . . 478
+Index 481
+About the Authors 503
+=== p 13 len 1539
+Verification Methodology Manual for SystemVerilog xiii
+PREFACE
+When VHDL first came out as an IEEE standard, it was thought to be sufficient to
+model hardware designs. Reality proved to be a little different. Because it did not
+have a predefined four-state logic type, each simulator and model vendor had to
+create its own�and incompatible�logic type. This situation prompted the quick
+creation of a group to create a standard multi-valued logic package for VHDL that
+culminated with the 1164 standard. With such a package, models became
+interoperable and simulators could be optimized to perform well-defined operations.
+The authors of this book hope to create a similar standard for verification components
+within the SystemVerilog language. The infrastructure elements specified in the
+appendices can form the basis of a standard verification interface. If model vendors
+use it to build their verification components, they will be immediately interoperable.
+If simulator vendors optimize their implementation of the standard functions, the
+runtime performances can be improved.
+HOW THIS BOOK IS STRUCTURED
+The book is composed of chapters and appendices. The chapters describe guidelines
+that must or should be followed when implementing the verification methodology.
+The appendices specify application-generic support elements to help in the
+implementation process.
+Chapter 3 provides guidelines for writing assertions. Its companion Appendix B
+specifies a set of predefined checkers that can be used in lieu of writing new
+assertions.
+=== p 14 len 2391
+Preface
+xiv Verification Methodology Manual for SystemVerilog
+Chapter 4 describes the components of a verification environment and how to
+implement them. Its companion Appendix A specifies a set of base and utility classes
+that are used to implement the generic functionality required by all environments and
+components.
+Chapter 5 describes how to provide stimulus to the design under verification and how
+it can be constrained to create interesting conditions. The generator classes specified
+in Appendix A help to rapidly create VMM-compliant generator components.
+Chapter 6 describes how to use qualitative metrics to drive the verification process
+and using a constrainable random verification environment built using the guidelines
+presented in the previous chapters to efficiently implement it.
+Chapter 7 describes how assertions can be used with formal technology. Only a subset
+of the checkers described in Appendix B can be used within this context.
+Chapter 8 describes how the principles presented in the previous chapters can be
+leveraged for system-level verification. Its companion Appendix C specifies a
+command language and extensible component infrastructure to implement block and
+system-level verification environments.
+Chapter 9 describes how the integration of a general-purpose programmable
+processor in a system can be verified using a set of predefined C functions described
+in Appendix D.
+The support infrastructure is specified in appendices A through D by describing the
+interface and functionality of each element. No implementation is provided. It is up to
+each vendor to provide a suitable implementation. This gives the opportunity to EDA
+or IP vendors to optimize the implementation of the infrastructure for their particular
+platform. It also eliminates the risk that unintended side effects of a particular
+"reference" implementation might be interpreted as expected behavior. The code for
+the interface specifications is available at the companion Web site:
+http://vmm-sv.org
+Note that the methodology can be followed without using the support elements
+specified in the appendices. Any functionally equivalent set of elements, providing
+similar functionality, would work. However, using a different set of support elements
+will likely diminish the interoperability of verification components and environments
+written using different support infrastructures.

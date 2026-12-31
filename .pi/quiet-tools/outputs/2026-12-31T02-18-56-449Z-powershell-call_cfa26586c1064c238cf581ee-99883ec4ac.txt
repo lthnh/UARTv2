@@ -1,0 +1,222 @@
+fontTools is required to fully parse the encoding of a CFF Type1 font in font dictionary {'/Type': '/Font', '/Subtype': '/Type1', '/BaseFont': '/LPHOLH+TimesNewRomanPSMT', '/Encoding': IndirectObject(51, 0, 2829885934624), '/FontDescriptor': IndirectObject(53, 0, 2829885934624), '/ToUnicode': IndirectObject(52, 0, 2829885934624), '/Widths': [250, 778, 778, 778, 778, 778, 778, 778, 333, 333, 778, 564, 250, 333, 250, 778, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 278, 778, 778, 778, 778, 778, 778, 722, 667, 667, 778, 778, 778, 778, 778, 333, 389, 778, 611, 889, 722, 778, 556, 778, 778, 556, 611, 722, 722, 944, 778, 722, 778, 778, 778, 778, 778, 500, 778, 444, 500, 444, 500, 444, 333, 500, 500, 278, 278, 500, 278, 778, 500, 500, 500, 778, 333, 389, 278, 500, 500, 722, 500, 500], '/FirstChar': 32, '/LastChar': 121}, but is not installed. Consider installing fontTools if you encounter encoding problems.
+pages 433
+=== page 0 len 0
+
+=== page 1 len 39
+Writing Testbenches
+using SystemVerilog
+=== page 2 len 111
+____________________________
+Writing Testbenches 
+using SystemVerilog 
+by
+Janick Bergeron 
+Synopsys, Inc. 
+1 3 
+=== page 3 len 1158
+Janick Bergeron 
+Verificationguild.com
+Writing Testbenches Using SystemVerilog 
+Library of Congress Control Number:   2005938214
+ISBN-10: 0-387-29221-7 ISBN-10: 0-387-31275-7   (e-book) 
+ISBN-13:  9780387292212 ISBN-13:   9780387312750 (e-book) 
+Printed on acid-free paper. 
+� 2006 Springer Science+Business Media, Inc. 
+All rights reserved. This work may not be translated or copied in whole or in part without 
+the written permission of the publisher (Springer Science+Business Media, Inc., 233 Spring 
+Street, New York, NY 10013, USA), except for brief excerpts in connection with reviews or 
+scho
+=== page 4 len 1303
+Writing Testbenches using SystemVerilog v
+TABLE OF CONTENTS
+About the Cover xiii
+Preface xv
+Why This Book Is Important . . . . . . . . . . . . . . . . . . . xvi
+What This Book Is About  . . . . . . . . . . . . . . . . . . . . . xvi
+What Prior Knowledge You Should Have . . . . . . . . xviii
+Reading Paths  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xviii
+Why SystemVerilog? . . . . . . . . . . . . . . . . . . . . . . . . . xix
+VHDL and Verilog  . . . . . . . . . . . . . . . . . . . . . . . . . . . .xix
+Hardware Verification Languages  . . . . . . . . . . . . . . . . xx
+Code Example
+=== page 5 len 2808
+Table of Contents
+vi Writing Testbenches using SystemVerilog
+Redundancy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+What Is Being Verified?  . . . . . . . . . . . . . . . . . . . . . . . 7
+Equivalence Checking  . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Property Checking  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Functional Verification . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Functional Verification Approaches  . . . . . . . . . . . . . .11
+Black-Box Verification  . . . . . . . . . . . . . . . . . . . . . . . . . 11
+White-Bo
+=== page 6 len 2852
+Writing Testbenches using SystemVerilog vii
+Coverage Points  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+Cross Coverage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+Transition Coverage . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+What Does 100 Percent Functional Coverage Mean? . 54
+Verification Language Technologies . . . . . . . . . . . . . 55
+Assertions  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+Simulated Assertions . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+Formal Assertion Proving  . . . . . . . . .
+=== page 7 len 2828
+Table of Contents
+viii Writing Testbenches using SystemVerilog
+Error Types to Look For . . . . . . . . . . . . . . . . . . . . . . . . 91
+Prioritize . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 92
+Design for Verification  . . . . . . . . . . . . . . . . . . . . . . . . . 93
+Directed Testbenches Approach  . . . . . . . . . . . . . . . . 96
+Group into Testcases . . . . . . . . . . . . . . . . . . . . . . . . . . . 96
+From Testcases to Testbenches . . . . . . . . . . . . . . . . . . . 98
+Verifying Testbenches  . . . . . . . . . . . . . . . . . . . . . . . . . . 99
+Measu
+=== page 8 len 2721
+Writing Testbenches using SystemVerilog ix
+Polymorphism . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 156
+The Parallel Simulation Engine . . . . . . . . . . . . . . . . 159
+Connectivity, Time and Concurrency . . . . . . . . . . . . . 160
+The Problems with Concurrency . . . . . . . . . . . . . . . . . 160
+Emulating Parallelism on a Sequential Processor . . . 162
+The Simulation Cycle  . . . . . . . . . . . . . . . . . . . . . . . . . 163
+Parallel vs. Sequential  . . . . . . . . . . . . . . . . . . . . . . . . 169
+Fork/Join Statement  . . . . . . . . . . . . . . . . . . . . . . . 
+=== page 9 len 2796
+Table of Contents
+x Writing Testbenches using SystemVerilog
+Self-Checking Testbenches  . . . . . . . . . . . . . . . . . . . . . 221
+Input and Output Vectors  . . . . . . . . . . . . . . . . . . . . . . 221
+Golden Vectors  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 222
+Self-Checking Operations . . . . . . . . . . . . . . . . . . . . . . 224
+ Complex Stimulus  . . . . . . . . . . . . . . . . . . . . . . . . . 227
+Feedback Between Stimulus and Design  . . . . . . . . . . 228
+Recovering from Deadlocks  . . . . . . . . . . . . . . . . . . . . 228
+Asynchronous Interfaces . . . . . 
+=== page 10 len 2467
+Writing Testbenches using SystemVerilog xi
+Directed Stimulus  . . . . . . . . . . . . . . . . . . . . . . . . . . 304
+Random Stimulus . . . . . . . . . . . . . . . . . . . . . . . . . . . 307
+Atomic Generation  . . . . . . . . . . . . . . . . . . . . . . . . . . . 307
+Adding Constraints . . . . . . . . . . . . . . . . . . . . . . . . . . . 312
+Constraining Sequences  . . . . . . . . . . . . . . . . . . . . . . . 316
+Defining Random Scenarios . . . . . . . . . . . . . . . . . . . . 320
+Defining Procedural Scenarios  . . . . . . . . . . . . . . . . . 322
+System-Level Verification Harnesses  . . 
+=== page 11 len 824
+Table of Contents
+xii Writing Testbenches using SystemVerilog
+Comments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 376
+Layout . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 378
+Structure  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 380
+Debugging . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 383
+Naming Guidelines  . . . . . . . . . . . . . . . . . . . . . . . . . 384
+Capitalization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 384
+Identifiers  . . . . . . . . . . . . . . . . . . . 
+=== page 12 len 1388
+Writing Testbenches using SystemVerilog xiii
+ABOUT THE COVER
+The cover of the first edition of Writing Testbenches featured a pho-
+tograph of the collapse of the Quebec bridge (the cantilever steel
+bridge on the left1) in 1907. The ultimate cause of the collapse was
+a major change in the design specification that was not verified. To
+save on construction cost, the engineer in charge of the project
+increased the span of the bridge from 1600 to 1800 feet, turning the
+project into the longest bridge in the world, without recalculating
+weights and stresses.
+In those days, engineers felt they could
+=== page 13 len 1877
+About the Cover
+xiv Writing Testbenches using SystemVerilog
+Replacing the Quebec bridge with another cantilever structure is
+estimated to cost over $600 million today. When it was decided to
+span the St-Lawrence river once more in 1970, the high cost of a
+cantilever structure caused a different technology to be used: a sus-
+pension bridge. The Pierre Laporte Bridge, visible on the right, has
+a span of 2,200 feet and was built at a cost of $45 million. It pro-
+vides more lanes of traffic over a longer span at a lower cost and
+weight. It is better, faster and cheaper. The suspension bridge tech-
+=== page 14 len 1422
+Writing Testbenches using SystemVerilog xv
+PREFACE
+If you survey hardware design groups, you will learn that between
+60% and 80% of their effort is dedicated to verification. This may
+seem unusually large, but I include in "verification" all debugging
+and correctness checking activities, not just writing and running
+testbenches. Every time a hardware designer pulls up a waveform
+viewer, he or she performs a verification task. With today�s ASIC
+and FPGA sizes and geometries, getting a design to fit and run at
+speed is no longer the main challenge. It is to get the right design,
+working as inten
+=== page 15 len 2330
+Preface
+xvi Writing Testbenches using SystemVerilog
+WHY THIS BOOK IS IMPORTANT
+In 2000, the first edition of Writing Testbenches was the first book
+specifically devoted to functional verification techniques for hard-
+ware models. Since then, several other verification-only books have
+appeared. Major conferences include verification tracks. Universi-
+ties, in collaboration with industry, are offering verification courses
+in their engineering curriculum. Pure verification EDA companies
+are offering tools to improve productivity and the overall design
+quality. Some of these pure verification EDA 
+=== page 16 len 2253
+What This Book Is About
+Writing Testbenches using SystemVerilog xvii
+These unfamiliar semantics become important in understanding
+what makes a well-implemented and robust testbench and in pro-
+viding the necessary control and monitor features.
+I will also present techniques for applying stimulus and monitoring
+the response of a design, by abstracting the physical-level transac-
+tions into high-level procedures using bus-functional models. The
+architecture of testbenches built around these bus-functional mod-
+els is important to create a layer of abstraction relevant to the func-
+tion being ver
+=== page 17 len 2233
+Preface
+xviii Writing Testbenches using SystemVerilog
+WHAT PRIOR KNOWLEDGE YOU SHOULD HAVE
+This book focuses on the functional verification of hardware
+designs using SystemVerilog. I expect the reader to have at least a
+basic knowledge of VHDL, Verilog, OpenVera or e. Ideally, you
+should have experience in writing models and be familiar with run-
+ning a simulation using any of the available VHDL or Verilog sim-
+ulators. There will be no detailed description of language syntax or
+grammar. It may be a good idea to have a copy of a language-
+focused textbook or the SystemVerilog Language Referenc
+=== page 18 len 2009
+Why SystemVerilog?
+Writing Testbenches using SystemVerilog xix
+If you are using this book as a university or college textbook, you
+should focus on Chapter 4 through 6 and Appendix A. If you are a
+junior engineer who has only recently joined a hardware design
+group, you may skip Chapters 3 and 7. But do not forget to read
+them once you have gained some experience.
+Chapters 3 and 6, as well as Appendix A, will be of interest to a
+senior engineer in charge of defining the verification strategy for a
+project. If you are an experienced designer, you may wish to skip
+ahead to Chapter 3. 
+If you have
+=== page 19 len 2294
+Preface
+xx Writing Testbenches using SystemVerilog
+ilog, being a superset of Verilog, benefits from the same smooth ini-
+tial learning curve. However�like VHDL�Verilog and
+SystemVerilog provide similar concepts: sequential statements, par-
+allel constructs, structural constructs and the illusion of parallelism.
+These concepts must be learned. Because of its lax requirements,
+Verilog lulls the user into a false sense of security. The user believes
+that he or she knows the language because there are no syntax
+errors or because the simulation results appear to be correct. Over
+time, and as a desi
+=== page 20 len 2251
+Code Examples
+Writing Testbenches using SystemVerilog xxi
+features of a hardware verification language. When using System-
+Verilog, it is no longer necessary to use a separate language for ver-
+ification.
+Making use of the verification features of SystemVerilog involves
+more than simply learning a new syntax. Although one can con-
+tinue to use a Verilog-like directed methodology with SystemVer-
+ilog, using it appropriately requires a shift in the way verification is
+approached and testbenches are implemented. The directed verifi-
+cation strategy used with Verilog is the schematic capture of ve

@@ -1,0 +1,515 @@
+===== PDF PAGE 111 =====
+The Verification Plan
+88 Writing Testbenches using SystemVerilog
+Enumerate inter-
+face-based fea-
+tures.
+For every interface on the design to be verified, enumerate every
+feature it suggests that must be verified. The interface-based fea-
+tures can be obtained by asking questions such as:
+� What transactions must be applied?
+� What range of values?
+� What sequences of transactions?
+� What are the relevant transaction densities? 
+� What protocol violations should the design be able to sustain?
+� What are the relevant interactions between this interface and 
+other interfaces or internal design structures? 
+� Do transactions on an interface need to be synchronized with 
+those of another interface? 
+A subset of the interface-based feature list for a Universal Asyn-
+chronous Receiver Transmitter (UART) is shown in Sample 3-1. 
+Identify func-
+tion-based fea-
+tures.
+Following the major data paths through the design1, enumerate
+every transformation and decision that must be verified. The func-
+tion-based features can be obtained by asking questions such as: 
+� What are all the relevant configurations? 
+Sample 3-1.
+Some of the 
+interface-
+based features 
+of a UART 
+design
+1. The Clear-To-Send (CTS) pin must be asserted when the 
+UART can accept a new word to be transmitted via the CPU 
+interface.
+2. The Data Terminal Ready (DTR) pin must be asserted when 
+there is a received word ready to be read by the CPU inter-
+face.
+3. Read and write cycles to addresses other than 0 through 4 are 
+ignored.
+4. Back-to-back read/read, read/write, write/write and write/
+read cycles within the address space are supported.
+5. All bits in the configuration registers are readable, writable 
+and non-volatile.
+1. As specified in the architecture specification document, not in the 
+implementation.
+===== PDF PAGE 112 =====
+From Specification to Features
+Writing Testbenches using SystemVerilog 89
+� What are the possible transformations that can be performed on 
+the data? 
+� What are the possible sequences of transformation? 
+� What are the sensitive data values for triggering transforma-
+tions?
+� What are the sensitive values that affect each transformation?
+� Where should the transformed data end up? 
+� How is the data ordering affected? 
+� What error detection mechanisms exist and how are they trig-
+gered?
+� How do error mechanisms report errors? 
+� What happens to erroneous data? 
+A subset of the function-based feature list for a UART is shown in
+Sample 3-2.
+List architec-
+ture-based fea-
+tures.
+Finally, based on detailed knowledge of the architecture of the
+design, identify the conditions that will stress the design and push it
+toward its limit. The architecture-based features can be obtained by
+asking questions such as: 
+� Can I overflow or underflow a buffer? If so, what should hap-
+pen?
+� Where are the resource bottlenecks? 
+� Can multiple requests for these resources occur at the same 
+time?
+� Can a transformation path affect, prevent or block another? 
+Sample 3-2.
+Some of the 
+function-based 
+features of a 
+UART design
+1. Data bits are sent and received serially with the least signifi-
+cant bit first.
+2. Data bytes are sent in the same order in which they were 
+written.
+3. Data bytes are read in the same order in which they were 
+received.
+4. Parity is generated according to configured mode.
+5. Parity is checked according to configured mode.
+===== PDF PAGE 113 =====
+The Verification Plan
+90 Writing Testbenches using SystemVerilog
+A subset of the architecture-based feature list for a UART is shown
+in Sample 3-3.
+Label each fea-
+ture.
+Features should be labeled and have a short description. The feature
+should be described in terms of what conditions need to be verified
+and the expected result, not how it is to be implemented. Each fea-
+ture should be cross-referenced to the section or paragraph in the
+specification document that describes it in detail. Ideally, the speci-
+fication document should also contain a cross-reference to the fea-
+ture list in the verification plan. Specify features for the proper level
+of verification. The feature label should be used in error messages
+when it is found to be violated. Including feature labels in error
+messages will help in identifying what was assumed to have gone
+wrong and in assessing if the behavior is indeed incorrect.
+Assign features 
+to a suitable ver-
+ification level.
+When enumerating features, be careful to include them in the verifi-
+cation plan for the proper verification level. Some features are bet-
+ter verified at the block level, while others must be verified at the
+(sub)system level. Very often, there will be a large number of fea-
+tures concerned with verifying a critical function or unit in your
+design. If the design partition implementing that function or con-
+taining that unit is not being verified independently, now is the time
+to reconsider your verification approach. It may be an indication
+that the unit needs to be verified independently to achieve the nec-
+essary level of confidence.
+Block-Level Features
+They are fully 
+contained within 
+the block being 
+verified.
+A block can be a unit, a reusable component, or an entire ASIC.
+Block-level features are fully contained within the block being ver-
+ified. They do not involve system-level interaction with other
+blocks. Their correctness can be determined without depending on
+a subsequent verification of the integration of the block into a high-
+level system.
+Sample 3-3.
+Some of the 
+architecture-
+based features 
+of a UART 
+design
+1. Receiving one more byte while the receive buffer is full will 
+cause that byte to be dropped.
+2. The Clear-to-Send (CTS) signal reflects the status of the 
+transmit buffer (asserted when not full).
+3. Data is received and transmitted in full-duplex.
+===== PDF PAGE 119 =====
+The Verification Plan
+96 Writing Testbenches using SystemVerilog
+DIRECTED TESTBENCHES APPROACH
+With directed testbenches, individual features are verified using
+individual testbenches. The stimulus is manually crafted to exercise
+that feature. The response is verified against the symptoms that
+would appear should the feature not be correctly implemented.
+Use for small 
+number of 
+testcases.
+Before you embark on the directed testbenches path, you need to
+consider its lack of scalability. This approach can be managed and
+completed if the total number of testcases is in the low hundreds.
+But as the number of testcases grows, so does the number of test-
+benches. A project with over a thousand identified testcases would
+require over a year to complete using a directed approach. For a
+larger number of testcases, some form of testbench automation is
+necessary to complete the task within an acceptable time frame.
+Currently, the best method of testbench automation is the coverage-
+driven random-based approach (see page 101).
+Group into Testcases
+Group features 
+with similar ver-
+ification require-
+ments.
+Features naturally fall into groups. Some features require similar
+configuration, granularity or verification strategy to perform their
+verification. To maximize productivity, these features should be
+grouped together and assigned to the same verification engineer.
+For example, all features related to the CPU interface should be
+grouped together. As another example, verifying the baud rate,
+number of data bits and parity generation of a UART falls within
+the same group. Each group of feature verification forms a testcase.
+Cross-reference 
+into the feature 
+list.
+Each testcase should be labeled and given a short description of its
+objective. Its description should contain a list of the features veri-
+fied in this testcase. The feature list should also be annotated with
+cross-references to the testcases where a particular feature is being
+verified. If a feature does not have a cross-reference to a testcase, it
+is not being verified.
+Define depen-
+dencies.
+The description of a testcase should also contain a list of the fea-
+tures assumed to be operational and functionally correct. From
+these dependencies, you can determine the order in which the
+testcases must be written, and identify any parallelism opportunities
+in the testbench development effort.
+===== PDF PAGE 120 =====
+Directed Testbenches Approach
+Writing Testbenches using SystemVerilog 97
+Specify the 
+testcase stimu-
+lus.
+The sequence and characteristics of the stimulus for the testcase
+must also be described. For example, describe the various opera-
+tions or bus cycles that must be performed. It is a good idea to fill
+all non-relevant or background data with random values or transac-
+tions.
+Specify the 
+acceptance crite-
+ria.
+More than just the expected response, the testcase specification
+must state how the response will be determined as valid. This
+includes expected values, timing and protocol. For example, the
+output of a packet processor could be determined as correct solely
+on the basis of the destination address matching the output port
+where it appeared. Or, a more stringent requirement could be speci-
+fied, such as packets from different sources showing up in the
+proper order and interleaved with a proper distribution.
+Specify what 
+errors to look 
+for.
+One of the more explicit ways of describing acceptance criteria is to
+state exactly which errors to look for. For example, making sure
+that a packet comes out with a correct CRC value. Another example
+is to describe events that are mutually exclusive, such as the asser-
+tion of the full and empty flags in a FIFO. Being explicit about what
+errors to look for lets a verification engineer, who is not intimately
+familiar with the design, implement a highly reliable testbench.
+Inject errors to 
+make sure they 
+are detected.
+Never trust a testbench that does not produce error messages. Every
+testcase should include some error injection mechanism to make
+sure that errors are detected and reported by the testbench. The
+absence of an error message would be a failure condition for that
+testcase. For example, a testcase verifying the parity generation in a
+UART should purposefully misconfigure the parity in the UART to
+make sure that the testbench detects a wrong parity. Of course, the
+testbench must not abort the simulation as soon as the error mes-
+sage is issued and must declare success if and only if the error mes-
+sage is issued.
+Define func-
+tional coverage 
+points.
+The purpose of a directed testcase is implicit in its directness. The
+stimulus of a directed testcase is hard-coded. Therefore you know
+what it will do. If it executes without error, the targeted function
+will have been exercised. But what if the design changes in a way
+that the targeted function is no longer exercised without producing
+an error? For exa
+===== PDF PAGE 121 =====
+The Verification Plan
+98 Writing Testbenches using SystemVerilog
+points to positively confirm that they continue to accomplish what
+they were intended to do.
+From Testcases to Testbenches
+Testcases natu-
+rally fall into 
+groups.
+Just like features, testcases naturally fall into groups. They require a
+similar configuration of the design, use the same abstraction level
+for the stimulus and response, generate similar stimulus, determine
+the validity of the response using a similar strategy, or verify
+closely-related features. For example, the testcase verifying that a
+UART properly transmits data can be grouped with the testcase that
+verifies its configuration controls. Both need similar stimulus (a
+variety of data words to transmit), and both verify the correctness of
+the output in a similar fashion (is the data value identical, with no
+parity error).
+Group testcases 
+into testbenches.
+Each group of testcases is then divided into testbenches. A popular
+division, the one used in this book, is one testcase per testbench.
+The minimization of SystemVerilog compilation time, or the time
+spent back-annotating a large gate-level netlist with a correspond-
+ingly large Standard Delay File (SDF) may dictate that a minimum
+number of testbenches be created by grouping several testcases into
+a single testbench.
+Cross-reference 
+testbenches with 
+testcases.
+Each testbench should be labeled and uniquely identified. This
+identifier should be used as the filename where the top-level code
+for the testbench is implemented. For each testbench, enumerate the
+list of testcases it implements. Then cross-reference each testbench
+into the testcase list. The description of a testcase should contain
+the name of the testbench where it is implemented. If a testbench is
+not identified, a testcase has not yet been implemented.
+Allocate each 
+group to an 
+engineer.
+Regardless of the division of testcases into testbenches, allocate
+each group of testcases to a verification engineer. Testcases in the
+same group have similar implementation requirements. They can
+build on the implementation of previous testcases in the group. The
+first testbench takes the longest to write. But as engineers responsi-
+ble for each testcase group gain experience and debug their verifi-
+cation infrastructure, a lot can be reused, often through cut-and-
+paste, in subsequent testbenches. The name of the individual to
+whom a testbench has been assigned should be recorded in the veri-
+fication plan. That person is res
+===== PDF PAGE 127 =====
+The Verification Plan
+104 Writing Testbenches using SystemVerilog
+tance of holes toward the end of the project as you subconsciously
+justify your progress against the looming deadline. Sample 3-5
+describes the functional coverage goals for each of the functional
+coverage points identified in Sample 3-4. Different features may
+use the same coverage point but imply a broader goal.
+Understand the 
+complexity of 
+the goal.
+Don�t make your goal more accurate or precise than it needs to be.
+The more coverage point bins that must be filled to meet your goal,
+the more work it is going to be. With cross-coverage, the number of
+bins that must be filled grows exponentially. For example, it is not
+realistic to attempt to cover all possible values for a 32-bit address
+for both read and write cycles: That is over 8 billion values. Define
+bins for equivalent values or combinations of values to minimize
+the number of samples required to meet your goal. Functional cov-
+erage tools have a practical limit on the total number of bins that
+must be filled to provide a measure of the coverage.
+Question,
+reduce, inform.
+It is very easy to collect a large number of functional coverage met-
+rics. But the more functional coverage data you have, the harder it
+becomes to analyze the results. Always question the relevance of a
+functional coverage point. If you start to ignore some coverage
+point reports or are not looking forward to the next report, you
+should probably not collect it. There is a fundamental difference
+between data and information. Haphazard functional coverage
+points only provide data that must be analyzed. Well-chosen func-
+Sample 3-4.
+Functional 
+coverage for 
+interfaced-
+based features 
+of a UART 
+design
+1. Level of the Clear-to-Send (CTS) pin. 
+2. Level of the Data-Ready (DTR) pin.
+3. CPU cycle kind crossed with address.
+4. CPU cycle kind transition.
+5. CPU cycle kind crossed with address crossed with data.
+Sample 3-5.
+Functional 
+coverage goals 
+for interfaced-
+based features 
+of a UART 
+design
+1. A least one value of 0 and 1 observed. 
+2. At least one value of 0 and 1 observed.
+3. At least one read and write cycle with address greater 4.
+4. All combinations of read and write cycles.
+5. At least one read and write cycle for each address equal to 
+configuration register and with individual bits equal to 
+0 and 1.
+===== PDF PAGE 129 =====
+The Verification Plan
+106 Writing Testbenches using SystemVerilog
+turned off through additional constraints on the random testbench
+or a simple procedural call at the beginning of a simulation run.
+Any one termination mechanism, once triggered will cause the
+orderly shutdown of the simulation. 
+There are several popular termination mechanisms. A watchdog
+timer is useful to prevent deadlocked simulations: It must be reset
+at regular intervals, otherwise the simulation is terminated. A time
+bomb helps prevent run-away simulations: It will terminate the
+simulation after a predetermined amount of time. An idle detector
+will stop the simulation when all of the output interfaces have been
+idle for some time. A simple data item counter will terminate the
+simulation after a specified number of data items was sent to or
+received from the design. Functional coverage feedback can termi-
+nate the simulation if the metrics are not significantly increasing or
+if the coverage goal has been reached.
+You can run for 
+a long time, or 
+you can run 
+many times.
+You can generate a lot of random data using two strategies: You can
+run a random source for a long time, or you can run a random
+source many times, for a short time, each time with a different seed.
+If the random source is truly random and the seeds are chosen as
+not to repeat a previous sequence, then the quality of the resulting
+random data should be the same. However, the effects on a simula-
+tion of each strategy are quite different.
+Plan for many 
+short runs.
+A long simulation will be cumbersome to reproduce if the error is
+detected toward the end. Furthermore, since a single simulation run
+will typically use a single configuration of the device, you will have
+less opportunities to verify different configurations. Your device
+may also find itself in a particular corner of the state space and
+Sample 3-6.
+Error detection 
+for interfaced-
+based features 
+of a UART 
+design
+1. Data source will wait for Clear-to-Send (CTS) pin to be 
+asserted before writing the next data to send. If it is not func-
+tional, no data will be transmitted.
+2. Data sink will wait for the Data-Terminal-Ready (DTR) pin 
+to be asserted before reading the next received data. If it is 
+not asserted, no data will be received.
+3. Covered by #4.
+4. Verify that read cycles return expected values given the pre-
+vious values written, writability of bits and reset value, size 
+and presence of registers.
+5. Covered by #4.
+===== PDF PAGE 130 =====
+Coverage-Driven Random-Based Approach
+Writing Testbenches using SystemVerilog 107
+remain in that corner. Continuing to apply more stimulus under
+those conditions is unlikely to yield increased functional coverage. 
+Using the many-short-runs strategy, you can reproduce a problem
+more quickly, run many more configurations and quickly traverse
+the state space. If your device requires a lot of simulation cycles to
+reach certain states after reset, consider state-forcing mechanisms
+as described in �Design for Verification� on page 93.
+From Features to Generators
+Identify stimu-
+lus require-
+ments.
+To be able to fill your coverage goals, it will be necessary for the
+random generators to generate the necessary stimulus, with the nec-
+essary characteristics and necessary timing. It is very simple to gen-
+erate a single packet or instruction with random content. But this
+simple random generation approach is likely insufficient if you
+need the ability to generate packets of different lengths, lots of con-
+secutive packets of the same length, straight-through instruction
+sequences, nested loop structures, invalid or corrupted data or syn-
+chronized data across multiple random streams. 
+A random generator that will be able to exercise the required fea-
+tures does not happen by accident. It has to be designed and archi-
+tected to produce the required data sequences. Sample 3-7 shows
+the random generator requirements necessary to exercise the fea-
+tures identified in Sample 3-1.
+Constraints
+become prefera-
+ble to more 
+seeds.
+What if, after multiple random simulations, some of your functional
+coverage points remain unfilled? You could run more simulations
+with additional seeds, or you could add constraints to your test-
+bench to increase the probability (hopefully to 100 percent) of fill-
+ing at least one of the remaining functional coverage points. The
+latter, although requiring more work on your part, is likely to be the
+more productive avenue, especially if hundreds of previous runs
+Sample 3-7.
+Generator
+requirements
+for interfaced-
+based features 
+of a UART 
+design
+1. Generate send data stream.
+2. Generate receive data stream.
+3. Generate read or write cycles.
+4. Covered by #3.
+5. Covered by #3.
+===== PDF PAGE 132 =====
+Coverage-Driven Random-Based Approach
+Writing Testbenches using SystemVerilog 109
+Randomly gen-
+erate the device 
+or testbench 
+configutation.
+It is easy to conceive of randomly generating data streams through-
+out a simulation. But you can just as easily randomly generate data
+that is used only once, at the beginning of the simulation. For exam-
+ple, configurable or programmable devices are often verified using
+only a few configurations hard-coded in the testbench or an exter-
+nal file. And most simulations are usually run using one of those
+configurations.
+Why not randomly generate the device configuration then down-
+load it into the device? The device configuration descriptor is then
+used by the self-checking structure to predict the response accord-
+ing to the current configuration. Similarly, you could randomly gen-
+erate the configuration of the testbench. For example, when
+verifying an ethernet switch, why not randomly generate the num-
+ber of devices on each port, their speed and their station MAC
+addresses? Then use functional coverage measurement on the ran-
+domly generated configuration to know which configurations and
+combinations of configuration parameters were verified.
+Constrain con-
+figurations if 
+necessary.
+Your self-checking structure does not yet support all possible
+device configurations? Or, you are unable to �compile� all possible
+configurations into register writes? Or, you are migrating from a
+Verilog testbench that can use only two configurations through
+$readmemh tasks? No problem. Simply constrain the configuration
+generator to generate only the supported configurations. Once you
+are able to support additional configurations, remove the con-
+straints accordingly.
+Directed Testcases
+Identify low-
+probability
+testcases.
+There are some features that will have a low probability of being
+exercised through random stimulus. For example, verifying that
+interrupt bits are maskable would require that the mask bits be ran-
+domly set to one and zero while the associated interrupt bits were
+Sample 3-8.
+Constraint 
+requirements
+for interfaced-
+based features 
+of a UART 
+design
+1. No constraints.
+2. No constraints.
+3. Must be able to constrain address.
+4. Must be able to constrain type of cycle in sequences of 
+cycles.
+5. Must be able to constrain address and data.

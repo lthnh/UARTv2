@@ -33,7 +33,7 @@ module baud_rate_gen #(
       end
       if (rx_ctr + 1 >= BIT_PERIOD/2) begin
         rx_ctr <= 0;
-        rx_clk = ~rx_clk;
+        rx_clk <= ~rx_clk;
       end
     end
   end

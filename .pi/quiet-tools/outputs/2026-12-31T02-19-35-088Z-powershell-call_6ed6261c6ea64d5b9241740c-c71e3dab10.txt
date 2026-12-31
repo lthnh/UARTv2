@@ -1,0 +1,369 @@
+===== PDF PAGE 16 =====
+What This Book Is About
+Writing Testbenches using SystemVerilog xvii
+These unfamiliar semantics become important in understanding
+what makes a well-implemented and robust testbench and in pro-
+viding the necessary control and monitor features.
+I will also present techniques for applying stimulus and monitoring
+the response of a design, by abstracting the physical-level transac-
+tions into high-level procedures using bus-functional models. The
+architecture of testbenches built around these bus-functional mod-
+els is important to create a layer of abstraction relevant to the func-
+tion being verified and to minimize development and maintenance
+effort. I also show some strategies for making testbenches self-
+checking.
+Creating random testbenches involves more than calling the $ran-
+dom system task. I will show how random stimulus generators,
+built on top of bus-functional models, can be architected and
+designed to be able to produce the desired stimulus patterns. Ran-
+dom generators must be easily externally constrained to increase
+the likelihood that a set of interesting patterns will be generated.
+Transaction-level modeling is another important concept presented
+in this book. It is used to parallelize the implementation and verifi-
+cation of a design and to perform more efficient simulations. A
+transaction-level model must adequately emulate the functionality
+of a design while offering orders of magnitudes in simulation per-
+formance over the RTL model. Striking the correct level of accu-
+racy is key to achieving that performance improvement.
+This book has one large omission: assertions and formal verifica-
+tion. It is not that they are not important. SystemVerilog includes
+constructs and semantics for writing assertions and coverage prop-
+erties using temporal expressions. Formal verification is already an
+effective methodology for verifying certain classes of designs. It is
+simply a matter of drawing a line somewhere. There are already
+books on assertions1 or formal verification. This book focuses on
+the bread-and-butter of verification for the foreseeable future:
+dynamic functional verification using testbenches
+1. Cohen, Venkataramanan and Kumari, "SystemVeri
+===== PDF PAGE 33 =====
+What is Verification?
+10 Writing Testbenches using SystemVerilog
+might state that, given that signal ALE will be asserted, then either
+the DTACK or ABORT signal will be asserted eventually.
+Assertions must 
+not be trivial.
+The reconvergence model for property checking is shown in
+Figure 1-7 . The greatest obstacle for property checking technology
+is identifying, through interpretation of the design specification,
+which assertions to prove. Of those assertions, only a subset can be
+proven feasibly. Furthermore, for a proof to be useful, assertions
+must not be trivial restatements of the behavior already captured by
+the RTL code. They should be based on external requirements that
+the design must meet.
+Assertions are 
+good at check-
+ing temporal 
+relationships of 
+synchronous 
+signals.
+Current technology has difficulties proving high-level assertions
+about a design to ensure that complex functionality is correctly
+implemented. It would be nice to be able to concisely assert that,
+given specific register settings, a sequence of packets will end up at
+a set of outputs in some relative order. Unfortunately, there are two
+obstacles in front of this goal. First, property checking technology
+is limited in its capacity to deal with complex designs. Second, the
+assertion languages with formal semantics can efficiently describe
+cycle-based temporal relationships between low-level signals and
+simple transformations. Their inherent RTL or cycle-based nature
+makes it difficult to state high-level transformation properties.
+Functional Verification
+Functional veri-
+fication verifies 
+design intent.
+The main purpose of functional verification is to ensure that a
+design implements intended functionality. As shown by the recon-
+vergence model in Figure 1-8, functional verification reconciles a
+design with its specification. Without functional verification, one
+must trust that the transformation of a specification document into
+Figure 1-7.
+Property 
+checking paths
+RTL Coding
+Property
+Checking
+Specifi- RTLcation
+Assertions
+Interpretation
+===== PDF PAGE 237 =====
+Simple Stimulus
+Writing Testbenches using SystemVerilog 215
+Instead of providing test vectors to perform these operations repeat-
+edly, why not provide subprograms that perform these operations?
+All that will be left is to call the subprograms in the appropriate
+order with the appropriate data.
+Try to apply the 
+worst possible 
+combination of 
+inputs.
+The task to perform the synchronous reset is very simple. It needs
+to assert the rst input, then wait for the active edge of the clock. But
+what about the other inputs? You could decide to leave them
+unchanged, but is that the worst possible case? What if the reset
+was not functional and the device loaded one of the inputs and that
+input was set to 0? It would be impossible to differentiate the wrong
+behavior from the correct one. To create the worst possible condi-
+tion, both d0 and d1 inputs must be set to 1. The sel input can be set
+randomly, since either input selection should be functionally identi-
+cal. An implementation of the reset procedure is shown in Sample
+5-26.
+Sample 5-25.
+Test vectors 
+for 2-to-1 
+input sync 
+reset D flip-
+flop
+clocking cb @ (negedge tb_top.clk);
+   output #1 data = {tb_top.rst,
+                     tb_top.d0,
+                     tb_top.d1,
+                     tb_top.sel};
+endclocking: cb
+initial
+begin
+   // Input
+   @(cb); cb.data <= 4’b1110;
+   @(cb); cb.data <= 4’b0100;
+   @(cb); cb.data <= 4’b1111;
+   @(cb); cb.data <= 4’b0011;
+   @(cb); cb.data <= 4’b0010;
+   @(cb); cb.data <= 4’b0011;
+   @(cb); cb.data <= 4’b1111;
+   ...
+end
+Sample 5-26.
+Abstracting
+the synchro-
+nous reset 
+operation
+task sync_reset;
+begin
+   cb.rst <= 1’b1;
+   cb.d0  <= 1’b1;
+   cb.d1  <= 1’b1;
+   cb.sel <= $random;
+   @(cb);
+endtask: sync_reset
+===== PDF PAGE 251 =====
+Complex Stimulus
+Writing Testbenches using SystemVerilog 229
+never asserted? The task remains stuck in the while loop and never
+returns.
+A deadlocked 
+simulation
+appears to be 
+running cor-
+rectly.
+If this were to occur, the simulation would still be running, merrily
+going around and around the while loop. The simulation time would
+advance at each tick of the clock. The CPU usage of your worksta-
+tion would show near 100 percent usage. The only symptom that
+something is wrong would be that no messages are produced on the
+simulation’s output log and the simulation runs for much longer
+than usual. If you are watching the simulation run and expect regu-
+lar messages to be produced during its execution, you would
+quickly recognize that something is wrong and manually interrupt
+it.
+Sample 5-42.
+Verifying the 
+bus request 
+operation
+program test;
+clocking cb @(posedge tb_top.clk);
+   output req = tb_top.req;
+   input  grt = tb_top.grt;
+endclocking: cb
+task bus_request;
+   automatic int cycle_count = 0;
+   cb.req <= 1’b1;
+   while (cb.grt != 1’b1) begin
+      @(cb);
+      cycle_count++;
+   end
+   assert 1 <= cycle_count && cycle_count <= 5;
+end: bus_request
+...
+endprogram: test
+Sample 5-43.
+Stressing the 
+bus arbiter
+program test;
+...
+initial
+begin
+   repeat (10) begin
+      bus_request;
+      bus_release;
+   end
+end
+endprogram: test
+===== PDF PAGE 252 =====
+Stimulus and Response
+230 Writing Testbenches using SystemVerilog
+A deadlocked 
+simulation
+wastes regres-
+sion runs.
+But what if there is no one watching the simulation, such as during
+a regression run? Regressions are large scale simulation runs where
+all available testcases are executed. They are used to verify that the
+functionality of the design under verification is still correct after
+modifications. Because of the large number of testcases involved in
+a regression, the process is automated to run unattended, usually
+overnight and on many computers. If a design modification creates
+a deadlock situation, all testcases scheduled to execute subse-
+quently will never run, as the deadlocked testcase never terminates.
+The opportunity of detecting other problems in the regression run is
+wasted. It will be necessary to wait for another 24-hour period
+before knowing if the new version of the design meets its functional
+specification.
+Eliminate the 
+possibility of 
+deadlock condi-
+tions.
+When generating stimulus, you must make sure that there is no pos-
+sibility of a deadlock condition. You must assume that the feedback
+condition you are waiting for may never occur. If the feedback con-
+dition fails to happen, you must then take appropriate action. It
+could include terminating the testcase, or jumping to the next por-
+tion of the testcase that does not depend on the current operation, or
+retrying the operation after some delay. Sample 5-42 was modified
+as shown in Sample 5-44 to use an assertion to avoid the deadlock
+condition created if the arbiter failed and the grt signal was never
+asserted. 
+Sample 5-44.
+Avoiding 
+deadlock in 
+the bus request 
+operation
+program test;
+clocking cb @(posedge tb_top.clk);
+   output req = tb_top.req;
+   input  grt = tb_top.grt;
+endclocking: cb
+property grt_within_5;
+   $rose(tb_top.req)
+      |-> ##[1:5] $rose(tb_top.ack);
+endproperty
+assert grt_within_5 @(posedge tb_top.clk);
+task bus_request;
+   cb.req <= 1’b1;
+   while (cb.grt != 1’b1) @(cb);
+end: bus_request
+...
+endprogram: test
+===== PDF PAGE 253 =====
+Complex Stimulus
+Writing Testbenches using SystemVerilog 231
+Operation tasks 
+could return sta-
+tus.
+If a failure of the feedback condition is detected, terminating the
+simulation on the spot, as shown in Sample 5-44, is easy to imple-
+ment. If you want more flexibility in handling a non-fatal error, you
+might want to let the testcase handle the error recovery, instead of
+handling it inside the operation task. The task must provide an indi-
+cation of the status of the operation’s completion back to the
+testcase. Sample 5-45 shows the bus_request task that includes an
+OK status flag indicating whether the bus was granted. The testcase
+is then free to retry the bus request operation until it succeeds, as
+shown in Sample 5-46. Notice how the testcase takes care of avoid-
+ing its own deadlock condition if the bus request operation never
+succeeds.
+Asynchronous Interfaces
+Test vectors 
+under-constrain 
+asynchronous 
+interfaces.
+Creating synchronous input data and verifying synchronous output
+values is simple. The inputs are all applied at the same time. The
+outputs are all verified at the same time. And this process is
+repeated at regular intervals. In every design, there is some refer-
+ence signal that can be used to synchronize generation and sam-
+pling operations. But many interfaces, although implemented using
+Sample 5-45.
+Returning sta-
+tus in the bus 
+request opera-
+tion
+program test;
+clocking cb @(posedge tb_top.clk);
+   output req = tb_top.req;
+   input  grt = tb_top.grt;
+endclocking: cb
+task bus_request(output bit ok);
+   automatic int cycle_count = 0;
+   ok = 0;
+   cb.req <= 1’b1;
+   while (cb.grt != 1’b1) begin
+      @(cb);
+      if (cycle_count++ > 100) begin
+         cb.req <= 1’b0;
+         return;
+      end
+   end
+   assert 1 <= cycle_count && cycle_count <= 5;
+   ok = 1;
+end: bus_request
+...
+endprogram: test
+===== PDF PAGE 254 =====
+Stimulus and Response
+232 Writing Testbenches using SystemVerilog
+synchronous finite state machines and edge-triggered flip-flops, are
+specified in an asynchronous fashion. The implementer has arbi-
+trarily chosen a clock to streamline the physical implementation of
+the interface. If that clock is not part of the specification, it should
+not be part of the verification. For example, Figure 5-16 shows an
+asynchronous specification for a bus arbiter. Given a suitable clock
+frequency, the synchronous specification shown in Figure 5-15
+would be functionally equivalent.
+Verify the syn-
+chronous imple-
+mentation 
+against the asyn-
+chronous speci-
+fication.
+Even though a clock may be present in the implementation, if it is
+not part of the specification, you cannot use it to generate stimulus
+nor to verify the response. You would be verifying against a partic-
+ular implementation, not the specification. If a clock is present, and
+the timing constraints make reference to clock edges, then you must
+use it to generate stimulus and verify response. For example, a PCI
+bus is synchronous. A verification of a PCI interface must use the
+PCI system clock to verify any implementation.
+High-level code 
+does not require 
+a clock like RTL 
+code.
+Testbenches are written using high-level code. Transaction-level
+models do not require a clock. A clock is an artifice of the imple-
+mentation methodology and is required only for RTL code. The bus
+Sample 5-46.
+Handling fail-
+ures in the 
+bus_request
+task
+program test;
+...
+initial
+begin
+   bit ok;
+   int attempts = 0;
+   forever begin
+      bus_request(ok);
+      if (ok) break;
+      attempts++;
+      assert attempts < 5;
+   end
+   ...
+end
+endprogram: test
+Figure 5-16.
+Asynchronous 
+specification
+for a simple 
+arbiter
+req
+grt
+0≤Td≤60 ns 10≤Tr≤30 ns.

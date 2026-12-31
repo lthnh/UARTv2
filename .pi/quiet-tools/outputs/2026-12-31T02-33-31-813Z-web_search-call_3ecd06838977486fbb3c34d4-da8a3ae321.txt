@@ -1,0 +1,476 @@
+**Providers used:** Query 1: exa; Query 2: exa
+
+## Query: ""Logic Design and Verification Using SystemVerilog" "Chapter" contents Thomas 2014"
+
+## README
+
+This repository contains solutions to exercises from the book "Logic Design and Verification Using SystemVerilog" by Donald Thomas. The solutions are organized by chapter and exercise, providing practical examples and detailed explanations to help understand key concepts in SystemVerilog.
+Source: shuvipas/logic_design_and_verification_using_systemverilog_solutions (https://github.com/shuvipas/logic_design_and_verification_using_systemverilog_solutions)
+
+Before diving into SystemVerilog specifics, the book © oem.nada.org Logic Design And Verification Using Systemverilog Donald Thomas
+
+...
+
+### Design Verification Techniques
+
+...
+
+Testbench Architecture - Modular testbenches with reusable components -Stimulus generation and response checking - Stimulus modeling using classes and randomization - Managing simulation flow and synchronization
+
+...
+
+A single chapter may answer a pressing question, while another section sparks ideas that unfold gradually.
+Source: Logic Design And Verification Using Systemverilog Donald Thomas (https://oem.nada.org/textbook.php/allsubjects/logic%20design%20and%20verification%20using%20systemverilog%20donald%20thomas/A10HJY997131)
+
+Solution for all exercises of "Logic Design and Verification Using SystemVerilog" by Donald Thomas
+
+...
+
+Repository files (latest commit first) 
+
+| Filename | Latest commit message | Latest commit date |
+| --- | --- | --- |
+| bugavix 56c8fa0eb2 VBC: add all solutions to chapter 2 exercises | | 2025-05-19 20:41:33 +00:00 |
+| chap1 | Fixed a typo | 2025-01-08 17:32:08 +00:00 |
+| chap2 | VBC: add all solutions to chapter 2 exercises | 2025-05-19 20:41:33 +00:00 |
+| .gitignore | Finished all exercices of chapter 1 | 2025-01-08 17:25:00 +00:00 |
+| makefile | Added makefile | 2025-01-08 22:27:59 +02:00 |
+Source: bugavix/sv_book: Solution for all exercises of "Logic Design and Verification Using SystemVerilog" by Donald Thomas - Codeberg.org (https://codeberg.org/bugavix/sv_book)
+
+# Logic Design and Verification Using SystemVerilog
+
+Donald Thomas
+
+CreateSpace Independent Publishing Platform, 2016 - Computers- 336 pages
+
+SystemVerilog is a Hardware Description Language that enables designers to work at the higher levels of logic design abstractions that match the increased complexity of current day integrated circuit and field-programmable gate array (FPGA) designs. The majority of the book assumes a basic background in logic design and software programming concepts. It is directed at: * students currently in an introductory logic design course that also teaches SystemVerilog, * designers who want to update their skills from Verilog or VHDL, and * students in VLSI design and advanced logic design courses that include verification as well as design topics. The book starts with a tutorial introduction on hardware description languages and simulation. It proceeds to the register-transfer design topics of combinational and finite state machine (FSM) design - these mirror the topics of introductory logic design courses. The book covers the design of FSM-datapath designs and their interfaces, including SystemVerilog interfaces. Then it covers the more advanced topics of writing testbenches including using assertions and functional coverage. A comprehensive index provides easy access to the book's topics.The goal of the book is to introduce the broad spectrum of features in the language in a way that complements introductory and advanced logic design and verification courses, and then provides a basis for further learning.Solutions to problems at the end of chapters, and text copies of the SystemVerilog examples are available from the author as described in the Preface.
+
+...
+
+| Title | Logic Design and Verification Using SystemVerilog |
+| --- | --- |
+| Author | Donald Thomas |
+| Edition | illustrated, revised |
+| Publisher | CreateSpace Independent Publishing Platform, 2016 |
+| ISBN | 1523364025, 9781523364022 |
+| Length | 336 pages |
+Source: Logic Design and Verification Using SystemVerilog (https://books.google.com/books/about/Logic_Design_and_Verification_Using_Syst.html?id=A2nMjwEACAAJ)
+
+Donald Thomas’s Logic Design and Verification Using SystemVerilog serves as both an instructional guide and a reference manual.
+
+...
+
+- Modular testbenches with reusable components - Stimulus generation and response
+
+...
+
+### UVM Architecture
+
+- UVM components: agents, drivers, monitors, scoreboards - Factory pattern for 
+configurability - Sequence and sequence items for stimulus
+Source: Logic Design And Verification Using Systemverilog Donald Thomas (https://thepickup.punktastic.com/Download_PDFS/6tJygc/113792/Logic%20Design%20And%20Verification%20Using%20Systemverilog%20Donald%20Thomas.pdf)
+Authors: logic design and verification using systemverilog donald thomas
+
+# Logic Design and Verification Using SystemVerilog
+
+- June 2014
+
+## Abstract
+
+SystemVerilog is a Hardware Description Language that enables designers to work at the higher levels of logic design abstractions that match the increased complexity of current day integrated circuit and field-programmable gate array (FPGA) designs. The majority of the book assumes a basic background in logic design and software programming concepts. It is directed at: • students currently in an introductory logic design course that also teaches SystemVerilog, • designers who want to update their skills from Verilog or VHDL, and • students in VLSI design and advanced logic design courses that include verification as well as design topics. The book starts with a tutorial introduction on hardware description languages and simulation. It proceeds to the register-transfer design topics of combinational and finite state machine (FSM) design — these mirror the topics of introductory logic design courses. The book covers the design of FSM-datapath designs and their interfaces, including SystemVerilog interfaces. Then it covers the more advanced topics of writing testbenches including using assertions and functional coverage. A comprehensive index provides easy access to the book’s topics. The goal of the book is to introduce the broad spectrum of features in the language in a way that complements introductory and advanced logic design and verification courses, and then provides a basis for further learning.
+Source: Logic Design and Verification Using SystemVerilog | Request PDF (https://www.researchgate.net/publication/273059906_Logic_Design_and_Verification_Using_SystemVerilog)
+Published: 2014-06-10 | Authors: Donald E. Thomas
+
+## Logic Design and Verification Using SystemVerilog (Revised)
+
+Donald Thomas ● 2016
+
+...
+
+### Topics Covered
+
+1. Introduction to HDLs and simulation
+2. SystemVerilog language fundamentals (data types, operators)
+3. Modules, ports, and hierarchy
+4. Procedural statements, always blocks, and RTL coding styles
+5. Combinational and sequential design; FSMs
+6. Parameterized design, generate, and elaboration
+7. Interfaces and modular connectivity
+8. Testbench fundamentals and simulation methodology
+9. SystemVerilog classes, OOP, and testbench architecture
+10. Constrained random stimulus and functional coverage
+11. SystemVerilog Assertions (SVA) and property checking
+12. Synthesis considerations, coding guidelines, and portability
+13. Design examples, exercises, and case studies
+Source: Logic Design and Verification Using SystemVerilog (Revised) by Donald Thomas (https://www.fpgarelated.com/books/427.php)
+Authors: Donald Thomas
+
+# Logic Design and Verification Using SystemVerilog
+
+Donald E. Thomas
+
+CreateSpace Independent Publishing Platform, 2014 - Computers- 303 pages
+
+Note: This book has been replaced by a new edition titled "Logic Design and Verification Using SystemVerilog (Revised)" with ISBN 978-1523364022. Search for it here on Amazon. In other words, don't buy this out-of-date version of the book, go for the newer version.
+
+SystemVerilog is a Hardware Description Language that enables designers to work at the higher levels of logic design abstractions that match the increased complexity of current day integrated circuit and field-programmable gate array (FPGA) designs. The majority of the book assumes a basic background in logic design and software programming concepts. It is directed at: * students currently in an introductory logic design course that also teaches SystemVerilog, * designers who want to update their skills from Verilog or VHDL, and * students in VLSI design and advanced logic design courses that include verification as well as design topics. The book starts with a tutorial introduction on hardware description languages and simulation. It proceeds to the register-transfer design topics of combinational and finite state machine (FSM) design - these mirror the topics of introductory logic design courses. The book covers the design of FSM-datapath designs and their interfaces, including SystemVerilog interfaces. Then it covers the more advanced topics of writing testbenches including using assertions and functional coverage. A comprehensive index provides easy access to the book's topics.The goal of the book is to introduce the broad spectrum of features in the language in a way that complements introductory and advanced logic design and verification courses, and then provides a basis for further learning.
+
+### Other editions - View all
+
+Logic Design and Verification Using SystemVerilog (Revised) Donald Thomas No preview available - 2016
+
+### About the author (2014)
+
+...
+
+### Bibliographic information
+
+Computers
+
+›
+
+Logic Design
+
+| Title | Logic Design and Verification Using SystemVerilog |
+| --- | --- |
+| Author | Donald E. Thomas |
+| Publisher | CreateSpace Independent Publishing Platform, 2014 |
+| ISBN | 1500385786, 9781500385781 |
+| Length | 303 pages |
+| Subjects | Computers / Logic Design |
+|   |   |
+| Export Citation | BiBTeX EndNote RefMan |
+Source: Logic Design and Verification Using SystemVerilog (https://books.google.co.uk/books/about/Logic_Design_and_Verification_Using_Syst.html?id=Hg7PoAEACAAJ&redir_esc=y)
+
+---
+
+**Sources:**
+1. shuvipas/logic_design_and_verification_using_systemverilog_solutions
+   https://github.com/shuvipas/logic_design_and_verification_using_systemverilog_solutions
+
+2. Logic Design And Verification Using Systemverilog Donald Thomas
+   https://oem.nada.org/textbook.php/allsubjects/logic%20design%20and%20verification%20using%20systemverilog%20donald%20thomas/A10HJY997131
+
+3. bugavix/sv_book: Solution for all exercises of "Logic Design and Verification Using SystemVerilog" by Donald Thomas - Codeberg.org
+   https://codeberg.org/bugavix/sv_book
+
+4. Logic Design and Verification Using SystemVerilog
+   https://books.google.com/books/about/Logic_Design_and_Verification_Using_Syst.html?id=A2nMjwEACAAJ
+
+5. Logic Design And Verification Using Systemverilog Donald Thomas
+   https://thepickup.punktastic.com/Download_PDFS/6tJygc/113792/Logic%20Design%20And%20Verification%20Using%20Systemverilog%20Donald%20Thomas.pdf
+
+6. Logic Design and Verification Using SystemVerilog | Request PDF
+   https://www.researchgate.net/publication/273059906_Logic_Design_and_Verification_Using_SystemVerilog
+
+7. Logic Design and Verification Using SystemVerilog (Revised) by Donald Thomas
+   https://www.fpgarelated.com/books/427.php
+
+8. Logic Design and Verification Using SystemVerilog
+   https://books.google.co.uk/books/about/Logic_Design_and_Verification_Using_Syst.html?id=Hg7PoAEACAAJ&redir_esc=y
+
+## Query: ""Logic Design and Verification Using System Verilog" Thomas chapters "Finite State Machines""
+
+## Logic Design and Verification Using SystemVerilog
+
+Donald Thomas ● 2014
+
+...
+
+The book starts with ... It proceeds to the register-transfer design topics of combinational and finite state machine (FSM) design — these mirror the topics of introductory logic design courses. The book covers the design of FSM-datapath designs and their interfaces, including SystemVerilog interfaces.
+
+...
+
+### Topics Covered
+
+1. Introduction to Hardware Description Languages and Simulation
+2. SystemVerilog Data Types, Operators, and Expressions
+3. Modules, Ports, and Structural Modeling
+4. RTL Design: Combinational and Sequential Coding Styles
+5. Finite State Machines and Design Methodology
+6. Synthesis Considerations and Coding for FPGAs
+7. SystemVerilog Testbench Fundamentals (tasks, functions, initial/always)
+8. Interfaces and Modularity for Testbenches and Designs
+9. SystemVerilog Assertions (SVA) and Temporal Properties
+10. Classes and Object-Oriented Features for Verification
+11. Constrained Randomization and Functional Coverage
+12. Simulation, Debugging, and Mixed-Language Considerations
+13.
+Source: Logic Design and Verification Using SystemVerilog by Donald Thomas (https://www.fpgarelated.com/books/89.php)
+Authors: Donald Thomas
+
+# Logic Design and Verification Using SystemVerilog
+
+Donald Thomas
+
+CreateSpace Independent Publishing Platform, 2016 - Computers- 336 pages
+
+SystemVerilog is a Hardware Description Language that enables designers to work at the higher levels of logic design abstractions that match the increased complexity of current day integrated circuit and field-programmable gate array (FPGA) designs. The majority of the book assumes a basic background in logic design and software programming concepts. It is directed at: * students currently in an introductory logic design course that also teaches SystemVerilog, * designers who want to update their skills from Verilog or VHDL, and * students in VLSI design and advanced logic design courses that include verification as well as design topics. The book starts with a tutorial introduction on hardware description languages and simulation. It proceeds to the register-transfer design topics of combinational and finite state machine (FSM) design - these mirror the topics of introductory logic design courses. The book covers the design of FSM-datapath designs and their interfaces, including SystemVerilog interfaces. Then it covers the more advanced topics of writing testbenches including using assertions and functional coverage. A comprehensive index provides easy access to the book's topics.The goal of the book is to introduce the broad spectrum of features in the language in a way that complements introductory and advanced logic design and verification courses, and then provides a basis for further learning.Solutions to problems at the end of chapters, and text copies of the SystemVerilog examples are available from the author as described in the Preface.
+
+...
+
+| Title | Logic Design and Verification Using SystemVerilog |
+| --- | --- |
+| Author | Donald Thomas |
+| Edition | illustrated, revised |
+| Publisher | CreateSpace Independent Publishing Platform, 2016 |
+| ISBN | 1523364025, 9781523364022 |
+| Length | 336 pages |
+Source: Logic Design and Verification Using SystemVerilog (https://books.google.com/books/about/Logic_Design_and_Verification_Using_Syst.html?id=A2nMjwEACAAJ)
+
+## Logic Design and Verification Using SystemVerilog (Revised)
+
+Donald Thomas ● 2016
+
+SystemVerilog is a Hardware Description Language that enables designers to work at the higher levels of logic design abstractions that match the increased complexity of current day integrated circuit and field-programmable gate array (FPGA) designs. The majority of the book assumes a basic background in logic design and software programming concepts. It is directed at: • students currently in an introductory logic design course that also teaches SystemVerilog, • designers who want to update their skills from Verilog or VHDL, and • students in VLSI design and advanced logic design courses that include verification as well as design topics. The book starts with a tutorial introduction on hardware description languages and simulation. It proceeds to the register-transfer design topics of combinational and finite state machine (FSM) design — these mirror the topics of introductory logic design courses. The book covers the design of FSM-datapath designs and their interfaces, including SystemVerilog interfaces. Then it covers the more advanced topics of writing testbenches including using assertions and functional coverage. A comprehensive index provides easy access to the book’s topics. The goal of the book is to introduce the broad spectrum of features in the language in a way that complements introductory and advanced logic design and verification courses, and then provides a basis for further learning.
+
+...
+
+### Topics Covered
+
+1. Introduction to HDLs and simulation
+2. SystemVerilog language fundamentals (data types, operators)
+3. Modules, ports, and hierarchy
+4. Procedural statements, always blocks, and RTL coding styles
+5. Combinational and sequential design; FSMs
+6. Parameterized design, generate, and elaboration
+7. Interfaces and modular connectivity
+8. Testbench fundamentals and simulation methodology
+9. SystemVerilog classes, OOP, and testbench architecture
+10. Constrained random stimulus and functional coverage
+11. SystemVerilog Assertions (SVA) and property checking
+12. Synthesis considerations, coding guidelines, and portability
+13. Design examples, exercises, and case studies
+Source: Logic Design and Verification Using SystemVerilog (Revised) by Donald Thomas (https://www.fpgarelated.com/books/427.php)
+Authors: Donald Thomas
+
+This repository contains solutions to exercises from the book "Logic Design and Verification ... The solutions are organized by chapter and exercise, providing practical examples and detailed explanations to help understand key concepts in SystemVerilog.
+Source: shuvipas/logic_design_and_verification_using_systemverilog_solutions (https://github.com/shuvipas/logic_design_and_verification_using_systemverilog_solutions)
+
+# Logic Design and Verification Using SystemVerilog
+
+Donald E. Thomas
+
+CreateSpace Independent Publishing Platform, 2014 - Computers- 303 pages
+
+Note: This book has been replaced by a new edition titled "Logic Design and Verification Using SystemVerilog (Revised)" with ISBN 978-1523364022. Search for it here on Amazon. In other words, don't buy this out-of-date version of the book, go for the newer version.
+
+SystemVerilog is a Hardware Description Language that enables designers to work at the higher levels of logic design abstractions that match the increased complexity of current day integrated circuit and field-programmable gate array (FPGA) designs. The majority of the book assumes a basic background in logic design and software programming concepts. It is directed at: * students currently in an introductory logic design course that also teaches SystemVerilog, * designers who want to update their skills from Verilog or VHDL, and * students in VLSI design and advanced logic design courses that include verification as well as design topics. The book starts with a tutorial introduction on hardware description languages and simulation. It proceeds to the register-transfer design topics of combinational and finite state machine (FSM) design - these mirror the topics of introductory logic design courses. The book covers the design of FSM-datapath designs and their interfaces, including SystemVerilog interfaces. Then it covers the more advanced topics of writing testbenches including using assertions and functional coverage. A comprehensive index provides easy access to the book's topics.The goal of the book is to introduce the broad spectrum of features in the language in a way that complements introductory and advanced logic design and verification courses, and then provides a basis for further learning.
+Source: Logic Design and Verification Using SystemVerilog (https://books.google.co.uk/books/about/Logic_Design_and_Verification_Using_Syst.html?id=Hg7PoAEACAAJ&redir_esc=y)
+
+| Filename | Latest commit message | Latest commit date |
+| --- | --- | --- |
+| bugavix 56c8fa0eb2 VBC: add all solutions to chapter 2 exercises | | 2025-05-19 20:41:33 +00:00 |
+
+...
+
+| chap2 | VBC: add all solutions to chapter 2 exercises | 2025-05-19
+Source: bugavix/sv_book: Solution for all exercises of "Logic Design and Verification Using SystemVerilog" by Donald Thomas - Codeberg.org (https://codeberg.org/bugavix/sv_book)
+
+# Logic Design and Verification Using SystemVerilog (Revised)
+Brand: Donald Thomas
+
+...
+
+## Specifications
+Publisher: CreateSpace Independent Publishing Platform; Publication date: March 1, 2016; Edition: Revised; Language: English; Print length: 336 pages
+
+...
+
+## Description
+SystemVerilog is a Hardware Description Language that enables designers to work at the higher levels of logic design abstractions that match the increased complexity of current day integrated circuit and field-programmable gate array (FPGA) designs. The majority of the book assumes a basic background in logic design and software programming concepts. It is directed at: •students currently in an introductory logic design course that also teaches SystemVerilog, •designers who want to update their skills from Verilog or VHDL, and •students in VLSI design and advanced logic design courses that include verification as well as design topics. The book starts with a tutorial introduction on hardware description languages and simulation. It proceeds to the register-transfer design topics of combinational and finite state machine (FSM) design — these mirror the topics of introductory logic design courses. The book covers the design of FSM-datapath designs and their interfaces, including SystemVerilog interfaces. Then it covers the more advanced topics of writing testbenches including using assertions and functional coverage. A comprehensive index provides easy access to the book’s topics.The goal of the book is to introduce the broad spectrum of features in the language in a way that complements introductory and advanced logic design and verification courses, and then provides a basis for further learning.Solutions to problems at the end of chapters, and text copies of the SystemVerilog examples are available from the author as described in the Preface.
+Source: Logic Design and Verification Using SystemVerilog (Revised) (https://www.amazon.com/Logic-Design-Verification-SystemVerilog-Revised/dp/1523364025)
+
+##### Дональд Томас
+
+Логическое 
+проектирование 
+и верификация систем 
+на SystemVerilog 
+
+## Logic Design and Verification Using SystemVerilog
+
+##### Donald Thomas
+
+Логическое 
+проектирование 
+и верификация систем 
+на SystemVerilog 
+
+##### Дональд Томас
+
+Москва, 2019
+
+УДК 004.438 ББК 32.973.2 Т56
+
+Дональд Томас Т56 Логическое проектирование и верификация систем на SystemVerilog / пер. с анг. А. А. Слинкина, А. С. Камкина, М. М. Чупилко; науч. ред. А. С. Камкин, М. М. Чупилко. – М.: ДМК Пресс, 2019. – 384 с.: ил.
+
+ISBN 978-5-97060-619-3
+
+Книга посвящена SystemVerilog – языку описания аппаратуры, используемо ... для моделирования электронных систем.
+
+...
+
+ISBN 978-1-52336-402-2 (анг.) © 2016 Donald Thomas ISBN 978-5-97060-619-3 (рус.) © Оформление, издание, перевод, ДМК Пресс, 2019
+
+...
+
+### Оглавление
+
+Предисловие: об этой книге ... 13 
+Предисловие от издательства ... 15 
+Контекст: проектирование на уровне регистровых передач ... 16 
+Благодарности ... 18 
+Глава 1. Введение ... 19 
+1.1. Приступая к работе ... 20 
+1.1.1. Структурное описание ... 20 
+1.1.2. Как интерпретируется описание модуля ... 22 
+1.2. Моделирование цифровых систем ... 24 
+1.2.1. Замечания по поводу симуляции ... 25 
+1.2.2. Что делает симулятор? ... 26 
+1.2.3. Более подробно о симуляции ... 28 
+1.2.4. Модели исполнения SystemVerilog ... 32 
+1.2.5. Зачем все это? ... 33 
+1.3. Иерархия модулей ... 33 
+1.4. Тестовое окружение для модуля mux ... 35 
+1.4.1. Простой пример ... 35 
+1.4.2. Более интеллектуальное тестовое окружение ... 38 
+1.5. Резюме ... 40 
+1.6. Задачи и упражнения ... 40 
+Часть I. МОДЕЛИ УРОВНЯ РЕГИСТРОВЫХ ПЕРЕДАЧ ... 43 
+Глава 2. Комбинационные схемы ... 45 
+2.1. Моделирование комбинационных схем ... 45 
+2.1.1. Операторы assign и always_comb ... 46 
+2.1.2. Вы уверены, что это комбинационные схемы? ... 49 
+2.2. Использование операторов assign и always_comb ... 50 
+2.2.1. Оператор always_comb ... 50 
+2.2.2. Оператор assign ... 51 
+2.2.3. Процедурное моделирование с помощью if и case ... 52 
+2.2.4. Задание несущественных комбинаций с помощью unique case ... 55 
+2.2.5. Упрощение спецификации с помощью ? и casez ... 57 
+2.2.6. Моделирование с учетом уровней сигналов ... 58 
+2.2.7. Оператор priority case ... 59 
+2.3. Основы разработки тестового окружения ... 60 
+2.3.1. Отладочная печать ... 61 
+2.3.2. Основы тестирования комбинационных схем ... 62 
+2.3.3. Более сложная система ... 64 
+2.4. Параметризованные модули ... 66 
+2.5. Спецификация портов ... 68 
+2.6. Основные типы данных ... 70 
+2.6.1. Двух- и четырехзначные «биты» ... 70 
+2.6.2. Целочисленные типы данных ... 71 
+2.6.3. Перечисления и определения типов ... 72 
+2.6.4. Тестирование комбинационных схем с перечислениями ... 76 
+2.6.5. Структуры ... 77 
+2.7. Множественные драйверы ... 79 
+2.7.1. Цепи ... 80 
+2.7.2. Тристабильные приемопередатчики ... 81 
+2.8. Задачи и упражнения ... 82 
+Глава 3. Конечные автоматы ... 87 
+3.1. D-триггер ... 88 
+3.1.1. Смотри, куда ступаешь ... 89 
+3.1.2. Вариации на тему ... 90 
+3.1.3. Тестовое окружение для D-триггера ... 90 
+3.2. Основы проектирования конечных автоматов ... 92 
+3.2.1. Описание на SystemVerilog ... 93 
+3.2.2. Неблокирующие (параллельные) присваивания ... 94 
+3.2.3. Другой взгляд на = и <= ... 96 
+3.2.4. Наглядное изображение диаграмм состояний ... 99 
+3.2.5. Формальное определение ... 100 
+3.3. Явный стиль описания конечных автоматов ... 101 
+3.4. Логическая оптимизация ... 104 
+3.4.1. Кодирование состояний ... 104 
+3.4.2. Комбинационные схемы для функций перехода и выхода ... 105 
+3.4.3. Так ли вам нужны несущественные элементы? ... 106 
+3.5. Тестовые окружения для конечных автоматов ... 106 
+3.6. Задачи и упражнения ... 106 
+Глава 4. Предположение о синхронности ... 110 
+4.1. Основные предположения: доверяй, но проверяй ... 110 
+4.2. Предположения о временных характеристиках ... 111 
+4.2.1. Временные характеристики D-триггера ... 111 
+4.2.2. Расфазировка тактового сигнала ... 113 
+4.2.3. Нарушение ограничения на время удержания ... 114 
+4.3. Домены синхронизации ... 115 
+4.3.1. Что ограничивает размер домена синхронизации? ... 115 
+4.3.2. Междоменные сигналы ... 116 
+4.4. Логическая оптимизация: коррекция временных характеристик ... 118 
+4.5. Правила проектирования синхронных систем ... 119 
+Часть II. АППАРАТНЫЕ ПОТОКИ ... 123 
+
+Глава 5. Аппаратные потоки (конечные автоматы с трактом данных) ... 125
+
+5.1. Аппаратные потоки ... 125 
+5.1.1. Иллюстративный пример ... 126 
+5.1.2. Временная диаграмма работы потока ... 127 
+5.1.3. Тракт данных потока ... 128 
+5.1.4. Диаграмма состояний ... 130 
+5.1.5. Совмещение конечного автомата и тракта данных ... 131 
+5.1.6. Описание на SystemVerilog ... 132 
+5.1.7. Формальное определение ... 133 
+5.2. Временные характеристики автоматов Мура и Мили ... 134 
+5.3. Компоненты тракта данных ... 135 
+5.3.1. Комбинационные элементы ... 136 
+5.3.2. Регистры ... 137 
+5.3.3. Дешифраторы ... 138 
+5.3.4. Шины ... 140 
+5.3.5. Модули памяти ... 141 
+5.4. Тестовые окружения для аппаратных потоков ... 143 
+5.5. Задачи и упражнения ... 143 
+Глава 6. Интерфейсы ... 153 
+6.1. Взаимодействующие аппаратные потоки ... 153 
+6.1.1. Организация потоков ... 153 
+6.1.2. Синхронность ... 155 
+6.2. Синхронные взаимодействия между потоками ... 156 
+6.2.1. Двустороннее ожидание ... 158 
+6.2.2. Пошаговая синхронизация ... 160 
+6.3. Пример шины SimpleBus ... 162 
+6.3.1. Определение протокола SimpleBus ... 162 
+6.3.2. Поток интерфейса процессора (ведущий компонент) ... 165 
+6.3.3. Поток интерфейса памяти (ведомый компонент) ... 167 
+6.3.4. Система в целом ... 169 
+6.3.5. Код примера SimpleBus ... 171 
+6.4. Асинхронные взаимодействия между потоками ... 176 
+6.4.1. Протокол квитирования с полной взаимной синхронизацией ... 177 
+6.4.2. Вариации на тему ... 180 
+6.4.3. Очереди как буферы ... 181 
+6.5. Интерфейсы в SystemVerilog ... 183 
+6.5.1. Пример простого интерфейса ... 184 
+6.5.2. Характеристики интерфейса ... 186 
+6.5.3. Пример более сложного интерфейса ... 187 
+6.6. Задачи и упражнения ... 192 
+Часть III. ТЕСТОВЫЕ ОКРУЖЕНИЯ ... 197 
+Глава 7. Введение в тестовые окружения ... 199 
+7.1. Организация тестового окружения ... 199 
+7.2. Программы тестового окружения ... 200 
+7.2.1. Конструкция program ... 201 
+Оглавление  9 
+7.2.2. Этапы работы симулятора ... 202 
+7.3. Тестовые окружения для конечных автоматов ... 204 
+7.3.1. Тактовый сигнал и сигнал сброса ... 204 
+7.3.2. Использование $monitor для отладки конечных автоматов ... 206 
+7.3.3. Неявно заданные конечные автоматы ... 208 
+7.4. Тестовые окружения для аппаратных потоков ... 213 
+7.4.1. Запуск аппаратного потока ... 215 
+7.4.2. Системная инициализация ... 217 
+7.4.3. Простая программа тестового окружения ... 217 
+7.4.4. Использование процедур ... 219 
+7.4.5. Использование классов ... 221 
+7.4.6. Обратите внимание ... 224 
+7.5. Использование случайных значений ... 225 
+7.5.1. Определение случайной переменной ... 225 
+7.5.2. Ограничения на случайные значения ... 226 
+7.5.3. Случайный выбор ... 229 
+7.5.4. Случайные последовательности ... 230 
+7.6. Полезные конструкции ... 234 
+7.6.1. Иерархические имена ... 234 
+7.6.2. Операторы force/release и assign/deassign ... 236 
+7.6.3. Завершение симуляции ... 238 
+7.7. Отладка с использованием процедур ввода-вывода ... 239 
+7.7.1. Процедуры $di
+
+---
+[Output truncated.]
+---
+Full content for 16 sources is ready as responseId "myay9aixm2hgim". Use get_search_content({ responseId: "myay9aixm2hgim", urlIndex: 0, offset: 0, limit: 30000 }) to retrieve the first bounded page.
+---
+Full search results are stored as responseId "myay9ajkrdnjmi". Use get_search_content({ responseId: "myay9ajkrdnjmi", queryIndex: 0, offset: 0, limit: 30000 }) to retrieve the first bounded page; repeat with queryIndex 1 through 1.

@@ -1,0 +1,211 @@
+**Provider:** exa
+
+Contents Preface . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xvii 1
+
+## What is the Universal Verification Methodology (UVM)?
+
+ 1.1 1.2 1.3 1.4
+
+## Verification Planning and Coverage-Driven Verification . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+
+ Multi-Language and Methodologies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 What is Unique about This Book? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 How to Use This Book . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 1.4.1 How to Run the Examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 1.4.2 Conventions in This Book . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 1.4.3 Abbreviations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+UVM Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .9 2.1 2.2 2.3 2.4
+
+## UVM Testbench and Environments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+ Interface UVCs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11 System and Module UVCs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14 2.3.1 Software UVCs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15 The SystemVerilog UVM Class Library . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16 2.4.1 UVM Utilities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+## Object-Oriented Programming (OOP) . . . . . . . . . . . . . . . . . . . . . . . .21
+
+...
+
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... . . . ... . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21 Designing Large Software Applications . . . . . . . . ... . . . . . . . . . . . . ... . . . . . . . . . . ... . . ... . . . ... . . . ... . . ... . . ... . ... . . . . . . ... . . . . ... . . . ... . . . . . . . . . . . . . . . 22 Distributed Development Environment . ... . ... . ... . ... . ... . ... . ... . . . . . . . 22 Separation of Concerns . ... . . . . . ... . ... . . . ... . . . ... . . . . . . . ... . ... . . ... . . . . ... . ... . . . . . 23 Classes, Objects, and Programs . . . . . . . . . . . ... . ... . ... . . . . . ... . ... . ... . ... . ... . . . ... . ... . . . 23 Using Generalization and Inheritance . . . . . . . . . ... . . . ... . . . ... . ... . . .
+
+...
+
+## UVM Library Basics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+...
+
+## Creating Compact Reusable Code . . . . . . . . . . . . . . . . . . . . . . . . . . . ... . ... . . . ... . .
+
+...
+
+. . ... . ... . 49 Transaction-Level Modeling in UVM . ... . . . . ... . ... . ... . . ... . ... . ... . ... . . ... . . ... . ... . ... . ... . . ... . ... . ... . . ... . ... . . ... . ... . . . 67 Callbacks . . . . . . ... . . . . . . . . ... . . ... . ... . . ... . . . ... . . . . . ... . ... . . ... . . . ... . . . ... . . 68 4.9.1 Using Callbacks . ... .
+
+...
+
+## Stimulus Modeling and Generation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73
+
+...
+
+. ... .
+
+...
+
+## Automating UVC Creation . . . . . . . . . . . . . . . . . . ... . . . ... .
+
+...
+
+## UVC Development Flow . . . . . . . . . . . . . . . . . . . . ... . . . . . . ... . . ... .
+
+...
+
+## Simple Testbench Integration . . . . . . . . . . . . ... . . . . . . . . ... . . . . . .
+
+...
+
+## Testbenches and Tests . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 147
+
+...
+
+. ... . . ... . ... . ... . . . ... . . ... 154 Creating a Test . . . . ... . ... . ... . ... . ... . . . . ... . . . . . . . ... . ... . . . . ... . . ... . . . . 156 7.4.1 Creating the Base Test . ... . . . . . ... . . . ... . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... . ... 156 7.4.2 Creating a Test Library Using a Base Test . . . . ... . . . . . . . . . . . . . . . . . . . . . . . . . 157 7.4.3 Test Selection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 157 Creating Meaningful Tests . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 158 7.5.1 Constraining Data Items . . . . . . . . . . ... . . . . . . . . . . . . . . . ... . . . . ... . . . . . . . ... . . . 158 7.5.2 Sequences and Sequencer Control . . . . . . . . . . . ... . . . . . . . ... . . . . . . . . . . . . . . . . . 161 Virtual Sequencers and Sequences . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 167 7.6.1 The Virtual Sequencer . . . . . . . . . . ... . . . . . . . . . . . . . . . . . . . . . . ... . . . . . . . . . . . . .
+
+...
+
+## Stimulus Generation Topics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .177
+
+...
+
+. ... . . ... . . 170 7.6.4 Connecting a Virtual Sequencer to Sub-Sequencers . . ... . ... 171 Checking for DUT Correctness . . . . . . . . ... . . ... . . . ... . ... . . ... . . . . ... . . . ... . ... . . . . . . . 172 7.7.1 Scoreboards . . . ... . ... . ... . . . . . ... . . . . . . ... . ... . ... . . . . . . . . ... . . . . . . . ... . . . . . . . 172 Implementing a Coverage Model . . . . . . . . . . ... . . . . . ... . . . . . . . . . . . . . . . . . . . . . ... . . . . . . 175 7.8.1 Selecting a Coverage Method . . . ... . . . . ... . ... . . ... . ... . . ... . . . . . . . . . . ... . ... . . . 175 7.8.2 Implementing a Functional Coverage Model . . . . . . . . . . . . . . ... . . . . . . . . . . . . . 176
+
+## Fine Control Sequence Generation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 177
+
+ Executing Multiple Sequences Concurrently . ... . . . ... . ... . . ... . . ... . ... . ... . ... . . ... . ... . ... . . . ... . . . . . . . ... . ... . . ... . . ... . . ... . ... . ... . ... . ... . ... . ... . . . ... . ... . ... . ... . ... . . . 183 Protocol Layering . . . . . . . . . ... . . . ... . . ... . . . . . . . ... . . ... . . . . . . ... . . ... . . ... . . ... . 184 8.7.1 Layering of Protocols . ... . ... . ... . ... . ... . ... . ... . ... . ... . ... . ... . ... .
+
+...
+
+## Register and Memory Package . . . . . . . . . . . . . . . . . . . . . . . . . . . .197
+
+...
+
+## Register-Related Terminology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 198
+
+...
+
+. . . ... . ... . ... . ... . ... . ... . ... . ... . . ... . ... . . ... . . ... . . 201 Using the uvm_rgm Package . ... . . ... . ... . ... . ... . ... . ... . ... . ... . ... . ... . ... . ... . ... . . . ... . . ... . . ... . ... . ... . ... . ... . ... .
+
+...
+
+## System UVCs and Testbench Integration . . . . . . . . . . . . . . . . . . . . 229
+
+...
+
+. ... . 218 9.5.2 Register Read/Write Sequences . ... . ... . ... . . 221 9.5.4 Sequences Reuse . . ... . ... . ... . . ... . . ... . ... . ... . ... . ... . ... . . . . 222 9.6.1 Using the Shadow Model for Checking . ... . . ... . ... . ... . ... . ... . ... . ... . ... .
+
+...
+
+. ... . ... . 229 Module and System UVC Architecture . . . . . . . . . . . . . ... . ... . ... . ... . ... . . . . ... . ... . ... . ... . ... . ... . ... . . ... . ... . . ... . ... . ... . ... . . ... . ... . . ... . ... . ... . . . . . . ... . . ... . . . . . . . ... . . ... . . 237 10.3.4 The Module UVC Class . . . . . . . . . . . . . . ... . . ... . . ... . . . . ... . ... . . ... . ... . . ... . . 238 Module UVC Configuration . . . ... . . . . ... . ... . ... . . . . . . . ... . ... . . . . . . ... . . . . ... . . . . . . 238 10.4.1 Standard Configuration Modes . ... . . . . . . . . ... . ... . . . . ... . . . . ... . . . . ... . ... . . . . . . . . 239 10.4.2 Module UVC Reconfiguration . . ... . ... . . ... . . ... . . . . . ... . . . . . . . . . . . ... . ... 240 The Testbench . . . . . . . . . . . . . . ... . . . . . . . . . . . . . . . . . ... . . ... . . . . . ... . ... . . . . . . . ... . . . . . . . . . ... . . . . . . ... . ... . ... . . ... . 243 10.5.2 Virtual Sequencer and Register Sequencer . ... . . . ... . . . . . . ... . . . . . ... . . . . . 246 10.5.3 Interface UVC Extensions . ... . . . . . . ... . . ... . . . . . . ... . ... . . ... . . . ... . . ... . . ... . . . . ... . . ... . . ... . . . . . . ... . ... . ... . ... . . ... . ... . ... . ... . ... . . . . . ... . . . . 246 10.6.1 Developing Reusable Sequences . . . ... . ... . ... . ... . ... . . ... . ... . ... . . . ... . ... . . ... . . ... . . 247 Coverage . . . . ... . . . ... . . . ... . . ... . ... . . ... . . ... . . ... . . . ... . ... . ... . . ... . . ... . ... . 248 10.7.1 Module UVC Coverage . . . ... . . . ... . ... . . ... . ... . . . ... . . 249 10.7.2 System-Level Coverage . . . . ... . . . . . ... . . . . . ... . ... . . . . . . . . ... . . . ... . . . . . . . . . . . . . . 252 10.7.3 Adding Coverage Definitions to System UVCs . . . . . . . . . . . . ... . . . . . . . . . . . . . 252
+
+...
+
+## A Practical Guide to Adopting the Universal Verification Methodology (UVM)
+
+...
+
+## Stand-In Mode . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 252
+
+ Scalability Concerns in System Verification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... . . . . 254 10.9.1 Randomization and Stimuli Creation . ... . . . . . . . ... . . . . ... . . . . . . . . . ... . . . . . . 255 10.9.2 Coverage . . . . . . . . ... . ... . . . ... . . . ... . . . . . . . . . . . . . . . . . ... . . . . . . . . . . . . . ... . . . . . . . . 255 10.9.3 Messages . . . . . . . . . . ... . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 256 10.10 Module UVC Directory Structure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 256
+
+...
+
+## Commercial UVM Verification IP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 259
+
+ Class Library Enhancements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 260 11.2.1 Register Package . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 260 11.2.2 Run-Time Phases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 260 11.2.3 Multi-Language Integration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 261 Multi-Domain UVM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ... . . . . . . . ... . . . . . . . . . . . . . . . 263
+
+...
+
+. . . . . . ... . ... .
+
+...
+
+## Chapter 11 The Future of UVM
+Source: Uvm Preview | PDF | Formal Verification | Verification And Validation (https://www.scribd.com/doc/311793156/Uvm-Preview)
+
+A Practical Guide to Adopting the Universal Verification Methodology (UVM) is the first book published on the emerging Accellera UVM.
+
+...
+
+The book concludes in Chapter 11 with a look forward to UVM 1.0, though the most current information on that topic can be read on UVM World.
+Source: New UVM Book Is For You And U But Not Ewe - Verification - Cadence Blogs - Cadence Community (https://community.cadence.com/cadence_blogs_8/b/fv/posts/new-uvm-book-is-for-you-and-u-but-not-ewe)
+Published: 2010-07-21 | Authors: Adam Sherer
+
+# A Practical Guide to Adopting the Universal Verification Methodology (UVM)
+
+Sharon Rosenberg,Kathleen Meade
+
+...
+
+## Book details
+
+Publisher
+
+Cadence Design Systems
+
+Year
+
+2010
+
+Pages
+
+296
+
+File size
+
+4 MB
+
+...
+
+05780595
+
+...
+
+> From Chapter 4: UVM Philosophy
+Source: A Practical Guide to Adopting the Universal Verification Methodology (UVM) · RefHub (https://refhub.ir/refrence_detail/a-practical-guide-to-adopting-the-universal-verification-methodology-uvm/)
+
+Earlier today a new book called "A Practical Guide to Adopting the Universal Verification Methodology (UVM)" was released. As a complement to this detailed post on the book, I've interviewed its authors, Sharon Rosenberg and Kathleen Meade.
+
+...
+
+The Santa Clara chapter of the IEEE’s Consumer Electronics Society is sponsoring an evening panel discussion on Tuesday, July 27, which is the night before MemCon 2010.
+Source: Cadence Community (https://community.cadence.com/p/nw-home?pifragment-1453=313)
+
+## A Practical Guide to Adopting the Universal Verification Methodology (UVM) Second Edition
+
+...
+
+Rosenberg, Sharon, Meade, Kathleen ● 2013
+
+...
+
+4. Transaction-level modeling and
+
+...
+
+7. Testbench configuration, the factory, and the config DB
+8.
+Source: A Practical Guide to Adopting the Universal Verification Methodology (UVM) Second Edition by Rosenberg, Sharon, Meade, Kathleen (https://fpgarelated.com/books/86.php)
+Authors: Rosenberg, Sharon, Meade et al.
+
+---
+
+**Sources:**
+1. Uvm Preview | PDF | Formal Verification | Verification And Validation
+   https://www.scribd.com/doc/311793156/Uvm-Preview
+
+2. New UVM Book Is For You And U But Not Ewe - Verification - Cadence Blogs - Cadence Community
+   https://community.cadence.com/cadence_blogs_8/b/fv/posts/new-uvm-book-is-for-you-and-u-but-not-ewe
+
+3. A Practical Guide to Adopting the Universal Verification Methodology (UVM) · RefHub
+   https://refhub.ir/refrence_detail/a-practical-guide-to-adopting-the-universal-verification-methodology-uvm/
+
+4. Cadence Community
+   https://community.cadence.com/p/nw-home?pifragment-1453=313
+
+5. A Practical Guide to Adopting the Universal Verification Methodology (UVM) Second Edition by Rosenberg, Sharon, Meade, Kathleen
+   https://fpgarelated.com/books/86.php
+---
+Full content for 5 sources is ready as responseId "myayacb859r7sv". Use get_search_content({ responseId: "myayacb859r7sv", urlIndex: 0, offset: 0, limit: 30000 }) to retrieve the first bounded page.
+---
+Full search results are stored as responseId "myayacc2dne19b". Use get_search_content({ responseId: "myayacc2dne19b", queryIndex: 0, offset: 0, limit: 30000 }) to retrieve the first bounded page.

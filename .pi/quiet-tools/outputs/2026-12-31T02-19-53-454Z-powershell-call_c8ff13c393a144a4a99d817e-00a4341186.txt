@@ -1,0 +1,315 @@
+===== PDF PAGE 219 =====
+Writing Testbenches using SystemVerilog 197
+CHAPTER 5 STIMULUS AND RESPONSE
+The purpose of writing testbenches is to apply stimulus to a design
+and observe the response. That response must then be compared
+against the expected behavior.
+Generating stimulus is the process of providing input signals to the
+design under verification as shown in Figure 5-1. From the perspec-
+tive of the stimulus generator, every input of the design is an output
+of the generator.
+Monitoring is the process of observing output signals from the
+design under verification as shown in Figure 5-2. From the perspec-
+tive of the response monitor, every output of the design is an input
+of the monitor.
+Figure 5-1.
+Stimulus 
+generation
+Design
+under
+Verification
+Stimulus
+Generation
+Figure 5-2.
+Response
+monitoring
+Response
+Monitoring
+Design
+under
+Verification
+===== PDF PAGE 220 =====
+Stimulus and Response
+198 Writing Testbenches using SystemVerilog
+This chapter 
+shows how to 
+apply stimulus 
+and observe 
+response.
+In this chapter, I show how to generate stimulus and observe
+responses. I also show how to abstract data flowing to and from the
+design from a physical level composed of 1’s, 0’s and elapsed time
+to a transaction level composed of data objects and procedures. The
+greatest challenge with stimulus is making sure it is an accurate
+representation of the environment, not just a simple case. When
+monitoring responses, one has to be careful not to miss any data and
+detect as many errors as possible.
+The next chapter 
+shows how to 
+structure a test-
+bench.
+In the next chapter, I show how to best structure the stimulus gener-
+ators and response monitors to create a layered self-checking envi-
+ronment. Constrainable random generation is then added on top of
+the stimulus generators and response monitors. If you prefer a top-
+down perspective, I recommend you start w
+===== PDF PAGE 221 =====
+Reference Signals
+Writing Testbenches using SystemVerilog 199
+Any repetitive 
+waveform is 
+easy to generate.
+Waveforms with deterministic edge-to-edge relationships with an
+easily identifiable period also are easy to generate. It is a simple
+process of generating each edge in sequence, at the appropriate
+time. For example, Figure 5-3 outlines an apparently complex
+waveform. However, Sample 5-2 shows that it is simple to gener-
+ate.
+Time Resolution Issues
+Integer division 
+may speed-up 
+the clock.
+When generating waveforms in SystemVerilog, you must select the
+appropriate timescale and precision to properly place the edges at
+the correct offset in time. When using an expression, such as
+cycle/2, to compute delays, you must make sure that integer
+operations do not truncate a fractional part. For example, the clock
+generated in Sample 5-3 produces a period of 14 nanoseconds
+because of truncation caused by the integer division.
+The time-scale 
+may affect the 
+timing of edges.
+If the precis
+===== PDF PAGE 222 =====
+Stimulus and Response
+200 Writing Testbenches using SystemVerilog
+duces a period of 16 nanoseconds because of rounding the result of
+the real division to an integer value. 
+Because the timescale in Sample 5-5 offers the necessary precision
+for a 7.5 nanoseconds half-period, only this model generates a 50
+percent duty-cycle clock signal with a precise 15 nanoseconds
+period.  
+Sample 5-3.
+Truncation 
+errors in stim-
+ulus genera-
+tion
+‘timescale 1ns/1ns
+module testbench;
+...
+bit clk = 0;
+parameter cycle = 15;
+always
+begin
+   #(cycle/2);  // Integer division
+   clk =~clk;
+end
+endmodule
+Sample 5-4.
+Rounding 
+errors in stim-
+ulus genera-
+tion
+‘timescale 1ns/1ns
+module testbench;
+...
+bit clk = 0;
+parameter cycle = 15;
+always
+begin
+   #(cycle/2.0);   // Real division
+   clk = ~clk;
+end
+endmodule
+Sample 5-5.
+Proper preci-
+sion in stimu-
+lus generation
+‘timescale 1ns/100ps
+module testbench;
+...
+bit clk = 0;
+parameter cycle = 15;
+always
+begin
+   #(cycle/2.0);
+   clk = ~clk;
+end
+endmodule
+===== PDF PAGE 223 =====
+Reference Signals
+Writing Testbenches using SystemVerilog 201
+Aligning Signals in Delta-Time
+Delta delays are 
+functionally 
+equivalent to 
+real delays.
+In the specification shown in Figure 5-4, the transition of clk2 is
+aligned with a transition on clk. There are many ways of generating
+these two signals. Depending on the approach used, these aligned
+transitions may occur in the same delta cycle, or in different delta
+cycles. Although delta-cycle delays are considered zero-delays by
+the simulator, functionally they have the same effect as real delays. 
+A derived waveform, such as the one shown in Figure 5-4, appar-
+ently is easy to generate. A simple always block, sensitive to the
+proper edge of the original signal as shown in Sample 5-6, and
+voila! Even the waveform viewer shows that it is right!
+Watch for delta 
+delays in 
+derived wave-
+forms.
+The problem is not visually apparent. Because of the simulation
+cycle (See “The Simulation Cycle” on page 163.), there is a delta
+cycle betwe
+===== PDF PAGE 224 =====
+Stimulus and Response
+202 Writing Testbenches using SystemVerilog
+Propagation 
+delays make it 
+work in the real 
+world.
+Why is it that generating divided clocks in simulation the same way
+it is done in the real world does not work? Because, in synchronous
+designs, there is always a race condition between the clk-to-D-input
+path and the clk-to-clk2 path of adjacent flip-flops. This constant
+race condition is solved by making sure that the delay through the
+clk-to-D path is always longer than the delay through the clk-to-
+clk2 path. In the real world, these signal propagation delays will
+never be zero. Device physics and clock skew management pro-
+vides a simple solution. In zero-time transaction-level or RTL mod-
+els, propagation delays are composed of delta cycles. If the number
+of delta cycles in the clk-to-D path is smaller than the number of
+delta cycles in the clk-to-clk2 path, an entire clock cycle delay will
+be lost.
+Align derived 
+signals in delta-
+time.
+The solution is surprisi
+===== PDF PAGE 225 =====
+Reference Signals
+Writing Testbenches using SystemVerilog 203
+Clock Multipliers
+Implemented 
+using PLLs.
+Many designs have a very high-speed front-end interface that is
+driven using a multiple of a recovered clock or the lower-frequency
+system clock. This clock multiplication is performed using an inter-
+nal or external PLL (phase locked loop). PLLs are inherently ana-
+log circuits. They are very costly to simulate in a digital simulator.
+When an internal PLL is used, the analog component that imple-
+ments the PLL is often modeled as an empty module. It is up to the
+testbench to create an appropriate multiplied clock signal in a
+behavioral fashion.
+The reference 
+clock could 
+become the 
+derived clock.
+A simple strategy is to reverse the role of the reference and derived
+clock. Since clock dividers are so easy to model, you could gener-
+ate the high-frequency clock then use it to derive the lower-fre-
+quency system-clock. Sample 5-9 shows a model for a multiply-by-
+4 clock generator us
+===== PDF PAGE 226 =====
+Stimulus and Response
+204 Writing Testbenches using SystemVerilog
+different simulation run? How can we generalize this model into a
+generic clock-multiplier PLL model?
+Measure the 
+period of the ref-
+erence clock.
+Why not let the model learn the period of the reference signal? You
+can measure the time difference between two consecutive edges,
+divide this value by 4, and voila! A generic PLL model. Sample 5-
+11 shows a PLL model with a continuous measure of the reference
+signal. As the frequency of the reference clock signal changes, the
+frequency of the multiplied clock will adapt.  
+Sample 5-10.
+Synchroniz-
+ing multiplied 
+clock to input 
+reference
+clock
+always @(clk)
+begin
+   clk4 <=       ~clk4;
+   clk4 <= #10ns  clk4;
+   clk4 <= #20ns ~clk4;
+   clk4 <= #30ns  clk4;
+end
+Sample 5-11.
+Adaptive
+clock multi-
+plier model
+module pll(input  bit ref_clk,
+           output bit out_clk);
+parameter FACTOR = 4;
+initial
+begin
+   real stamp;
+out_clk = 1’b0;
+   @(ref_clk);
+   stamp = $realtime;
+  
+===== PDF PAGE 227 =====
+Reference Signals
+Writing Testbenches using SystemVerilog 205
+Watch that time-
+scale!
+The usual words of caution (see “Time Resolution Issues” on
+page 199) apply regarding the precision of the timescale. The com-
+puted period of the multiplied signal is a real value that will likely
+have a fractional part. The actual delay value between two consecu-
+tive edges of the multiplied clock will be the computed value
+rounded to the current timescale precision. If the size of this error is
+small enough compared to the period of the reference signal, this
+should not cause a problem.
+Asynchronous Reference Signals
+Figure 5-7 shows a specification for two unrelated clock signals.
+They are used by two separate clock domains in the design under
+verification. clk100 is a 100 MHz signal while clk33 is a 33 MHz
+signal. You could be tempted to model these two clock signals as
+shown in Sample 5-12, using the higher frequency signal as a refer-
+ence to generate the lower-frequency one with a divide-by-3 
+===== PDF PAGE 228 =====
+Stimulus and Response
+206 Writing Testbenches using SystemVerilog
+of aligning objects. When writing a specification, you must be care-
+ful that these implicit alignments do not create the illusion of a rela-
+tionship. When reading a specification, do not assume a
+relationship unless it is explicitly stated.
+Generate unre-
+lated signals in 
+separate threads.
+Sample 5-13 shows a better way to generate these unrelated clock
+signals. Since they are not synchronized in any way, they are gener-
+ated using separate concurrent threads. This separation will make it
+easier to modify the frequency of one signal without affecting the
+frequency of the other. Also, notice how each signal is explicitly
+skewed at the beginning of the simulation to avoid having the edges
+aligned at the same simulation time. This approach is a good prac-
+tice to highlight potential problems in the clock-domain crossing
+portion of the design. By varying these initial signal skew values, it
+will be possible to verify the 
+===== PDF PAGE 229 =====
+Reference Signals
+Writing Testbenches using SystemVerilog 207
+duced certainty where there wasn’t any. These delay values should
+be generated randomly to increase the chances that, over the thou-
+sands of simulation runs the design will be subjected to, any prob-
+lem related to clock skews will be highlighted.
+Avoid using 
+$random.
+One solution would be to call $random to generate the delay values,
+as shown in Sample 5-14. But this strategy can only produce evenly
+distributed delay values. It would not be possible to modify the dis-
+tribution of delay values toward more interesting corner cases, or
+constrain the delay values against each other to create interesting
+conditions.
+Use skew vari-
+ables initialized 
+with $random.
+Instead, as shown in Sample 5-15, use skew variables initialized
+using $random to determine the initial skew of each asynchronous
+waveform. Although it appears that little has been gained compared
+with Sample 5-14, this approach allows a testbench to modify or
+constr

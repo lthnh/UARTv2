@@ -1,0 +1,1061 @@
+===== PDF PAGE 143 =====
+You Gotta Have Style!
+Writing Testbenches using SystemVerilog 121
+Good Comments Improve Maintainability
+If reducing the number of lines of code actually increases the over-
+all cost of a design, the same argument applies to comments. One
+could argue that reducing the number of lines of code can yield a
+better program, since there are fewer statements to understand and
+debug. However, the primary purpose of comments is explicitly to
+improve maintainability of code. No one can argue that reducing
+their number can lead to better code.
+You can write 
+bad comments.
+However, just as there is bad code, there are bad comments. Obso-
+lete or outdated comments are worse than no comments at all since
+they create confusion. Comments that are cryptic or assume some
+particular knowledge may not be very useful either. One of the most
+common mistakes in commenting code, illustrated in Sample 4-7, is
+to describe in written language what the code actually does.
+Unless you are trying to learn SystemVerilog, this comment is self-
+evident and redundant. It does not add any information. Any reader
+familia
+===== PDF PAGE 144 =====
+High-Level Modeling
+122 Writing Testbenches using SystemVerilog
+STRUCTURE OF HIGH-LEVEL CODE
+This section describes techniques to structure and encapsulate high-
+level code for maximum maintainability. Encapsulation can be used
+to hide implementation details and package reusable code elements.
+RTL models are 
+structured
+according to 
+implementation
+needs.
+Structuring code is the process of allocating portions of the func-
+tionality to different modules or entities. These modules or entities
+are then connected together to provide the complete functionality of
+the design. There are many guidelines covering the structure of syn-
+thesizable code. That structure has a direct impact on the ease of
+meeting timing requirements. The structure of a synthesizable
+model is dictated by the limitations of the synthesis tools, often
+with little regard to the functionality.
+Testbenches are 
+structured
+according to 
+functional 
+needs.
+A testbench implemented using high-level SystemVerilog code
+does not face similar restrictions. You are free to structure your
+code any way you like. For maintainabilit
+===== PDF PAGE 145 =====
+Structure of High-Level Code
+Writing Testbenches using SystemVerilog 123
+They will interfere with each other’s execution and produce unex-
+pected results.
+In SystemVer-
+ilog, put local 
+declarations in 
+begin/end
+blocks.
+In SystemVerilog, you can declare registers local to a begin/end
+block. A proper way of encapsulating the declarations of the itera-
+tors so they do not affect the module-level environment is to declare
+them locally in each always block, as shown in Sample 4-10. Prop-
+erly encapsulated, these local variables cannot be accidentally
+accessed by other always or initial blocks and create unexpected
+behavior.
+Sample 4-9.
+Improper 
+encapsulation
+of local 
+objects in Ver-
+ilog
+int i;
+always
+begin
+   for (i = 0; i < 32; i = i + 1) begin
+      ...
+   end
+end
+always
+begin
+   for (i = 15; i >= 0; i = i - 1) begin
+      ...
+   end
+end
+Sample 4-10.
+Proper encap-
+sulation of 
+local objects 
+in SystemVer-
+ilog
+always
+begin
+int i;
+   for (i = 0; i < 32; i = i + 1) begin
+      ...
+   end
+end
+always
+begin
+int i;
+   for (i = 15; i >= 0; i = i - 1) begin
+      ...
+   end
+end
+===== PDF PAGE 146 =====
+High-Level Modeling
+124 Writing Testbenches using SystemVerilog
+SystemVerilog 
+tasks and func-
+tions can contain 
+local variables.
+Other locations where you can declare local registers in SystemVer-
+ilog include tasks and functions, after the declaration of their argu-
+ments. An example can be found in Sample 4-11.
+Minimize the 
+scope of local 
+variables.
+In SystemVerilog, local variable declarations can be located at the
+beginning of any begin/end block. And since blocks can be located
+anywhere in sequential code to create local scope regions, local
+variables can be created while minimizing their scope and potential
+undesirable interaction. For example, Sample 4-12 shows how a
+local iterator variable can be created in the middle of a long
+sequence of statements by creating a local scope region.
+Inline the decla-
+ration of iterator 
+variables.
+The scope of variables used solely as for-loop iterators can be fur-
+ther reduced by declaring them within the loop statement, often
+eliminating the need for a begin/end block. Sample 4-13 shows how
+the local iterator variable can be declared a
+===== PDF PAGE 150 =====
+High-Level Modeling
+128 Writing Testbenches using SystemVerilog
+signal was asserted. But the value of bus_gt cannot change from the
+value it had when the task was called. 
+Task arguments 
+can be passed by
+reference.
+SystemVerilog arguments can be passed by reference if the ref
+attribute is added to the argument declaration. Passing by reference
+is like passing a pointer as the argument. When passed by reference,
+any change on the outside is immediately reflected inside the task.
+And any change made inside the task is immediately reflected out-
+side. For example, the task shown in Sample 4-18 would work. The
+assignment to the bus_rq variable will affect the outside. The task
+will return when the wait statement sees that the bus_gt signal was
+asserted.  
+Encapsulate sig-
+nals and BFM 
+tasks in inter-
+face.
+However, only variables can be passed by reference through task
+arguments. Physical signals are nets and thus cannot be used as task
+arguments. Physical signals can be encapsulated in an interface, as
+shown in Sample 4-19. The bus-functional model tasks can also be
+located in the int
+===== PDF PAGE 151 =====
+Structure of High-Level Code
+Writing Testbenches using SystemVerilog 129
+ous) signals need not be enumerated on the argument list for every
+call.
+Pass signals to 
+classes using a 
+virtual interface.
+Bus-functional model tasks can be encapsulated in an interface.
+However, interfaces do not support the object-oriented program-
+ming model in SystemVerilog. Only classes do. It is not possible to
+protect local declarations in an interface. Nor is it possible to extend
+it to add new bus-functional methods or modify the existing ones to
+inject errors. Bus-functional model tasks can still be encapsulated
+in a class while physical signals are bundled in an interface. Sample
+4-20 shows a class encapsulating bus-functional model tasks for an
+ethernet MII interface and an interface encapsulating its physical
+signals. Notice how the interface is passed as an argument to the
+constructor and saved in a local variable using the virtual attribute.
+Each instance of the bus-functional model class operates on a sin-
+gle set of physical signals through the virtual interface, maintaining
+internal state va
+===== PDF PAGE 152 =====
+High-Level Modeling
+130 Writing Testbenches using SystemVerilog
+DATA ABSTRACTION
+Synthesizable
+models are lim-
+ited to bits and 
+vectors.
+The limitation of logic synthesis technology has forced the synthe-
+sizable subset into dealing only with data formats that are clearly
+implementable: bits, vectors of bits and integers. SystemVerilog
+adds enums and structs to the synthesizable set, but the various ele-
+Sample 4-20.
+Class with vir-
+tual interface
+interface eth_mii_if;
+   logic tx_clk, txd, tx_en;
+   logic rx_clk, rxd, rx_dv;
+   logic col, crs;
+endinterface: eth_mii_if
+class eth_mii_mac;
+   local virtual eth_mii_if sigs;
+   task new(virtual eth_mii_if sigs);
+      this.sigs = sigs;
+   endtask: new
+   task send(input eth_frame frame);
+      @ (posedge this.sigs.tx_clk);
+      ...
+   endtask: sends
+   task receive(output eth_frame frame);
+      @ (posedge this.sigs.rx_clk);
+      ...
+   endtask: receive
+endclass: eth_mii_mac
+Sample 4-21.
+Instantiating 
+bus-functional 
+model class
+module testbench;
+eth_mii_if if0();
+eth_mii_if if1();
+eth_switch dut(if0, if1, ...);
+eth_mii_mac bfm[2];
+i
+===== PDF PAGE 155 =====
+Data Abstraction
+Writing Testbenches using SystemVerilog 133
+Classes are 
+dynamic and 
+must be explic-
+itly instantiated.
+A class is a dynamic type. Whenever you declare a variable of a
+class type, all you get is a reference1 initialized to null. The neces-
+sary number of bits to hold the content of the class must be explic-
+itly allocated. If you assign a class variable to another, or pass a
+class as an argument to a function or task, only the reference is cop-
+ied, not the actual class instance. It is not possible to specify a lit-
+eral value for a class. A class can be converted to and from bit
+vectors by using explicit packing and unpacking functions.  
+Structs are not 
+object-oriented.
+The biggest difference between class and struct is that the class is
+the only type in SystemVerilog that supports the object-oriented
+Sample 4-25.
+Packed struct
+for a floating-
+point value.
+typedef struct packed {
+   bit        sign;
+   bit [24:0] mantissa;
+   bit [ 5:0] exponent;
+} ieee_sp_float
+Figure 4-3.
+Layout of a 
+packed struct.
+ExponentMantissaSign
+0563031
+1. A reference is similar to a po
+===== PDF PAGE 156 =====
+High-Level Modeling
+134 Writing Testbenches using SystemVerilog
+programming model. It can contain tasks and functions to operate
+on its content. It can be extended to add or modify an existing class.
+It can protect its content against unauthorized access or usage.
+Methods can be declared virtual to support polymorphism and
+make their operation instance-specific. More on classes and object-
+oriented programming will be presented in “Object-Oriented Pro-
+gramming” on page 147.
+Use classes. Because of their greater flexibility compared to struct, classes are
+preferred when writing testbenches and transaction-level models.
+structs, because of their closer association with bits, are more suit-
+able for describing a synthesizable model of the design. Because
+testbenches typically have to create thousands of stimulus datum
+and record their corresponding expected response, the dynamic
+nature of class instances will help minimize memory consumption.
+The ability to move references to large chunks of data, instead of
+the data itself, will lead to a more runtime efficient testbench as
+well.
+Unio
+===== PDF PAGE 160 =====
+High-Level Modeling
+138 Writing Testbenches using SystemVerilog
+Inheritance 
+should not be 
+used to replace 
+unions.
+You may be tempted to replace unions using inheritance1 as shown
+in Sample 4-34. First, a base class represents the data model with-
+out any optional class property. Then, derived classes are used to
+add various optional class properties. Although very object-ori-
+ented, this approach creates several limitations. 
+• First, you will not be able to randomly generate a mix of datum, 
+sometimes with optional class properties, sometimes not. Each 
+derivative creates a new data type. Once an instance of a type is 
+created, it cannot be modified. Each time it will be randomized, 
+it will produce random values for that type and no other. 
+• Second, you will not be able to create combinations of optional 
+class properties easily. Because multiple inheritance is not sup-
+ported, you cannot recombine multiple derived classes into a 
+single one containing multiple optional class properties. With 
+single inheritance, you would have to create a new type for each 
+possible combinatio
+===== PDF PAGE 161 =====
+Data Abstraction
+Writing Testbenches using SystemVerilog 139
+Arrays
+There are 
+packed and 
+unpacked arrays.
+SystemVerilog defines two types of array: packed and unpacked.
+Packed arrays can only be made of single-bit types and their dimen-
+sions are specified to the left of the variable name, as shown in
+Sample 4-35. Packed arrays are implemented as consecutive bits
+and can be implicitly used as signed or unsigned integer values.
+Unpacked arrays can be of any type. They are declared with their
+dimensions specified to the right of the variable name, as shown in
+Sample 4-36. Unlike packed arrays, the content of an unpack array
+cannot be treated like an integral value. Each element of an
+unpacked array is an individual value.  
+Sample 4-34.
+Optional class 
+properties
+implemented
+using single 
+inheritance.
+class eth_frame;
+   bit [47:0] da;
+   bit [47:0] sa;
+   bit [15:0] len_typ;
+   ...
+endclass: eth_frame
+class eth_vlan_frame extends eth_frame;
+   bit [ 2:0] user_pri;
+   bit        cfi;
+   bit [11:0] vlan_id;
+   ...
+endclass: eth_vlan_frame
+class eth_control_frame extends eth_frame;
+   
+===== PDF PAGE 166 =====
+High-Level Modeling
+144 Writing Testbenches using SystemVerilog
+the array. When a particular location is accessed, the array is
+checked for the region of interest, allocating a new region as neces-
+sary. Figure 4-7 shows a conceptual view of an address space where
+only the portions that are actively used are physically allocated.
+This type of partial memory model is called sparse memory model.
+An associative 
+array can be 
+used to model a 
+sparse memory.
+Sample 4-39 shows a class encapsulating a sparse memory model.
+It has a method to locate and return any address of interest. Con-
+versely, a method is provided to store a specified value at a speci-
+fied memory location. This model could also include usage
+assertions, such as reading uninitialized memory locations or over-
+writing unread memory values.   
+They can 
+improve score-
+boarding perfor-
+mance.
+Looking up a large scoreboard for a specific expected response,
+given an observed response can be an expensive operation. For
+example, it may be necessary to look up packets based on the con-
+tent of their destination address. Looking
+===== PDF PAGE 170 =====
+High-Level Modeling
+148 Writing Testbenches using SystemVerilog
+and various operands are data members. Methods exist to produce
+the object code value, relocate branch destination values and dis-
+play the current value as an assembly code statement. Floating
+point values—which are not directly supported by SystemVer-
+ilog—are modeled as objects. Data members represent their integer
+and fractional parts. Methods perform arithmetic and logical opera-
+tions, translate to and from a fixed-point value or display the float-
+ing-point number using a user-specified format. 
+Bus-functional
+models are also 
+objects.
+Bus-functional models are objects. Their interface signals are data
+members. Methods implement the procedural interface. A design
+configuration is modeled as an object. The routing table, coefficient
+array or interface configuration parameters are modeled using data
+members. Methods are used to download the configuration speci-
+fied in the data members in the design, or generate a random design
+configuration.
+Scoreboards are 
+objects.
+A scoreboard (see “Scoreboarding” on page 300 fo
+===== PDF PAGE 265 =====
+Bus-Functional Models
+Writing Testbenches using SystemVerilog 243
+See the VMM. The section titled “Signal Layer” on page 107 of the Verification
+Methology Manual for SystemVerilog provides additional guide-
+lines and techniques for implementing and encapsulating physical
+interfaces.
+Configurable Bus-Functional Models
+Protocols can 
+have config-
+urable elements.
+A protocol specification may contain configuration options. For
+example, the assertion level for a particular control signal may be
+configurable to either high or low. Each option has a small impact
+on the operation of the interface. Taken individually, you could cre-
+ate a different task for each configuration. The problem would be
+relegated to the testcase in deciding which flavor of the operation to
+invoke. You would also have to maintain several nearly identical
+models.
+Simple config-
+urable elements 
+become com-
+plex when 
+grouped.
+Taken together, the number of possible configurations explodes fac-
+torially.1 It would be impractical to provide a different task for each
+possible configuration. It is much easier to include 
+===== PDF PAGE 266 =====
+Stimulus and Response
+244 Writing Testbenches using SystemVerilog
+one or two stop bits, there are 160 possible combinations of these
+four configurable parameters.
+Write a config-
+urable bus-func-
+tional model.
+Instead of writing 160 flavors of the same transaction, it is much
+easier to model the configurability itself, as shown in Sample 5-62.
+Configuration parameters tend to remain static during an entire
+simulation (unless the corresponding design can be re-configured
+on-the-fly, and this on-the-fly reconfiguration is the objective of the
+test). They must also be consistent across different bus-functional
+tasks within the same bus-functional model. Rather than passing
+“constant” information through the interface of each bus-functional
+task, it is better located in the bus-functional model encapsulating
+structure (see “Encapsulating Bus-Functional Models” on
+page 127) alongside the bus-functional tasks where it can be
+accessed directly.
+Create a config-
+uration class.
+Configuration parameters should be implemented as properties in a
+configuration class. An instance of the configurat
+===== PDF PAGE 267 =====
+Bus-Functional Models
+Writing Testbenches using SystemVerilog 245
+See the VMM. Guidelines 4-104 through 4-107 of the Verification Methodology
+Manual for SystemVerilog specify similar guidelines for imple-
+menting configurable transactors.
+1. The entire bus-functional model should be protected using a semaphore 
+to prevent concurrent access to the interface signals. See “From Bus-
+Functional Tasks to Bus-Functional Model” on page 236.
+Sample 5-62.
+Model for a 
+configurable
+bus-functional 
+model
+class rs232_cfg;
+   int unsigned baud_rate;
+   enum {NONE, ODD, EVEN, MARK, SPACE} parity;
+   bit data8;
+   bit stop2;
+endclass: rs232_cfg
+class rs232;
+   virtual rs232_if sigs;
+local rs232_cfg  cfg;
+   function new(virtual rs232_if sigs,
+                rs232_cfg cfg);
+      this.sigs = sigs;
+      this.cfg  = cfg;
+   endfunction: new
+   function void reconfigure(rs232_cfg cfg);
+      ...
+      this.cfg = cfg;
+   endfunction: reconfigure
+   task send(bit [7:0] data);
+      time duration = 1s / this.cfg.baud_rate;
+      int i;
+      this.sigs.tx <= 1’b0;
+      #(duration);
+      i = (this.sigs.
+===== PDF PAGE 268 =====
+Stimulus and Response
+246 Writing Testbenches using SystemVerilog
+RESPONSE MONITORS
+Response trans-
+actions can be 
+encapsulated.
+Earlier in this chapter, we encapsulated input transactions to
+abstract the stimulus generation from individual signals and wave-
+forms to generating sequences of operations. A similar abstraction
+can be used for verifying the response. The repetitiveness of output
+signals within a transaction can be taken care of and verified inside
+the bus-functional model. Then the testbench only needs to worry
+about the correctness of the data carried by the transaction. Sample
+5-63 is an example of a bus-functional procedure for an RS-232
+monitor.
+Verifying the 
+data in the 
+response moni-
+tor is too restric-
+tive.
+The response verification operation, as encapsulated in Sample 5-
+63, has a very limited application. It can be used only to verify that
+the response matches a pre-defined expected value, with no parity
+error. Can you imagine other possible uses? What if the response
+can be any value within a predetermined set or range? What if the
+response is to be ignored
+===== PDF PAGE 269 =====
+Response Monitors
+Writing Testbenches using SystemVerilog 247
+Separate moni-
+toring from 
+value verifica-
+tion.
+The most flexible implementation for an response transaction bus-
+functional task is simply to return to the caller whatever output
+value was just received. It will be up to a “higher authority” to
+determine if this value is correct or not. The RS-232 receiver was
+modified in Sample 5-64 to return the byte received without verify-
+ing its correctness. The correctness of the parity is also returned.
+Consider all 
+possible failure 
+modes.
+The bus-functional task shown in Sample 5-64 has some potential
+problems and limitations. What if the output signal being monitored
+is dead and the start bit is never received? This task will wait for-
+ever. It may be a good idea to provide a maximum delay to wait for
+the start bit via an additional argument, as shown in Sample 5-65, or
+to compute a sensible maximum delay based on the baud rate.
+Notice how a default argument value is used in the task definition to
+avoid forcing the user to specify a value when it is not relevant, as
+shown in
+===== PDF PAGE 270 =====
+Stimulus and Response
+248 Writing Testbenches using SystemVerilog
+unambiguously carrying valid data, most likely does not meet the
+rigid requirements of a clean waveform for a specific baud rate. Just
+as in real life, where modems fail to communicate properly if their
+baud rates are not compatible, an improper waveform shape is
+detected as invalid data being transmitted.
+Generation and 
+monitoring per-
+tains to the abil-
+ity to initiate a 
+transaction.
+We have already seen that input transactions sometimes have to
+monitor some output signals from the design under verification.
+The same is true for a response monitor. Sometimes, the monitor
+has to provide data back as an answer to an “output” transaction.
+This reporting blurs the line between stimulus and response. Isn’t a
+stimulus bus-functional task that verifies the control or feedback
+signals from the design also doing response checking? Isn’t a moni-
+tor task that replies with control flow signals back to the design also
+doing stimulus generation? The terms generator and monitor
+become meaningless if they are attached to the dire
+===== PDF PAGE 275 =====
+Response Monitors
+Writing Testbenches using SystemVerilog 253
+functionally correct. Instead, extend the original object to add your
+required information, leaving the original data structure intact.
+Sample 5-69 shows an extension and timestamping example.
+See
+vmm_channels.
+The section titled “Transaction-Level Interfaces” starting on page
+171 of the Verification Methodology Manual for SystemVerilog”
+specifies a mechanism—the channel—that can be used readily for
+implementing autonomous monitors and handle the decoupling of
+monitoring and data retrieval functions.
+Slave Generators
+Response moni-
+tors may need to 
+reply with 
+“input” data.
+How do you verify an interface used by the design to fetch data?
+Typical examples include the instruction fetch interface on a pro-
+cessor or an external memory interface on a design. The transac-
+tions are initiated by the design, not the testbench. Therefore, it falls
+under the category of response monitor. But the transactions do not
+produce any response data. Instead, they require and consume input
+data. It is the responsibility of the testbench to
+===== PDF PAGE 282 =====
+Stimulus and Response
+260 Writing Testbenches using SystemVerilog
+Tasks compli-
+cate randomiza-
+tion.
+A procedural interface also starts to break down when random stim-
+ulus is required. As described in “Random Stimulus” on page 307,
+randomization and constraints in SystemVerilog are built on top of
+the object-oriented framework and classes—and for good reasons
+also explained in that section. Using a transaction descriptor makes
+the transaction immediately randomizable and constrainable. A
+procedural approach requires that the randomization be explicitly
+modeled using random control flows and random variables, such as
+randcase or $random. Procedural random description cannot lever-
+age the constraint language nor the constraint solver built into Sys-
+temVerilog.
+Tasks compli-
+cate transaction-
+level connectiv-
+ity.
+In all previous examples, the testcases were implemented directly
+on top of the bus-functional models connected to the physical inter-
+faces of the DUV. Testcases “connected” to bus-functional models
+by calling the tasks in their procedural interface. But what if those
+tes
+===== PDF PAGE 283 =====
+Transaction-Level Interface
+Writing Testbenches using SystemVerilog 261
+Mailboxes are a 
+transaction-level
+interface.
+Sample 5-75 shows a bus-functional model with a mailbox-based
+transaction-level interface. The mailbox is the encapsulation mech-
+anism for the transaction-level interface, much like the virtual
+interface was the encapsulation mechanism for the physical-level
+interface. In fact, compare the implementation of the two interface
+levels in Sample 5-75 and Sample 5-60. Both are specified via the
+constructor, both are maintained in a class property.  
+Mailboxes 
+enable transac-
+tion-level bus-
+functional mod-
+els.
+The traditional bus-functional models, like all the bus-functional
+models shown so far, are physical-level bus-functional models.
+They are tied to a specific physical-level interface and provide a
+transaction-level interface to abstract the physical-level transac-
+tions. With mailboxes providing a transaction-level connectivity
+mechanism, bus-functional models need not be tied to physical
+interfaces but can be purely implementation-independent transac-
+tion-level 
+===== PDF PAGE 284 =====
+Stimulus and Response
+262 Writing Testbenches using SystemVerilog
+protocol has a well-defined Transaction Level (TL) and Datalink
+Level (DL) behavior but no implementations. A TL and DL PCI
+Express bus-functional model could be written as a pure transac-
+tion-level BFM. These higher-level bus-functional models have a
+transaction-level interface on both sides, as illustrated in Figure 5-
+23.
+Use a mailbox 
+for each data 
+stream.
+A mailbox will transfer transaction descriptors, in order, from a
+source to a destination. The source is the thread that calls the put()
+method. The destination is the thread that calls the get() method.
+There is no way to enforce the flow of transactions through a mail-
+box. To avoid confusion, they should remain unidirectional, with
+transactions flowing always in the same direction. Bus-functional
+models that transmit and receive information should use two mail-
+boxes: one for transmitted transactions and the others for received
+transactions. Because transactions are transmitted in order, a bus-
+functional model that has multiple priorities or different clas
+===== PDF PAGE 285 =====
+Transaction-Level Interface
+Writing Testbenches using SystemVerilog 263
+rather stick to a procedural interface. That’s quite alright. But
+remember that even procedural interfaces need to use transaction
+descriptors—see section titled "Multiple Possible Transactions" on
+page 255. If it turns out that a dataflow interface is required, it can
+be added in front of a procedural interface. Simply add the code
+shown in Sample 5-75 then invoke the appropriate task in the case
+statement in the execute_thread() task.
+What is a Transaction?
+A transaction is 
+an atomic opera-
+tion.
+Earlier in this chapter, a transaction was defined as an operation on
+a physical interface. With mailboxes allowing bus-functional mod-
+els to be free from physical interfaces, a transaction becomes a
+more generic concept. A transaction is the smallest  operation or
+data transfer that can be executed to completion by a bus-functional
+model. Note that what is “smallest” for a high-level bus-functional
+model can be divided into smaller lower-level transactions, which
+are in turn the smallest operations that can be execu
+===== PDF PAGE 286 =====
+Stimulus and Response
+264 Writing Testbenches using SystemVerilog
+Use a queue or 
+an array.
+Use a queue or an array as part of the transaction descriptor or as
+the type of the task argument. Sample 5-76 shows the implementa-
+tion of an ethernet frame, using an array for the variable data. Sam-
+ple 5-77 shows that same variable-length ethernet frame used as an
+argument of a task, making it possible to send ethernet frames of
+any (even invalid) lengths efficiently. Sample 5-78 shows that same
+variable-length ethernet frame used in a mailbox-based transaction-
+level interface   
+How do we 
+know when and 
+how a transac-
+tion completed?
+Monitors report on observed transactions, including any error that
+may have occured. Status class properties in the transaction
+descriptor reported by the monitor indicate the status of the transac-
+tion. A monitor may even choose to filter out bad transactions as
+they would not be recognized by the design anyway. But what
+about stimulus transactions? It is easy to determine which transac-
+tion to execute and, for master bus-functional models, when to exe-
+===== PDF PAGE 287 =====
+Transaction-Level Interface
+Writing Testbenches using SystemVerilog 265
+cute them. But how do we know when their execution has
+completed and whether or not they executed succesfully?
+Blocking Transactions
+The transaction 
+completes when 
+the task returns.
+In a procedural interface, the unspoken assumption was that, when
+the task used to execute a transaction returned, the transaction exec-
+tion was completed. The task could also include output arguments
+to report on the execution status.
+Supports in-
+order transac-
+tions only.
+This execution and completion model can only support in-order
+transactions. Because of the blocking nature of the procedural inter-
+face, it is not possible to submit multiple transactions and let the
+bus-functional model choose which one to execute next. If out-of-
+order execution is required, then a different mechanism for indicat-
+ing the completion and status of a transaction is needed.
+put() cannot 
+implement
+blocking trans-
+actions.
+In a dataflow interface, transactions are submitted for execution in a
+mailbox by calling its put() method. However, for put
+===== PDF PAGE 288 =====
+Stimulus and Response
+266 Writing Testbenches using SystemVerilog
+Signal the com-
+pletion in the 
+descriptor.
+This same mechanism can be encapsulated in the transaction
+descriptors used by the dataflow transaction-level interface. The
+completion of the transaction is indicated by triggering the event in
+the transaction descriptor, as shown in Sample 5-80. The bus-func-
+tional model can also annotate the transaction descriptor with status
+information that will be assumed valid and available to the test-
+bench once the event has been triggered. The testcase, after submit-
+ting the transaction to the mailbox, simply waits for the event to be
+triggered, as shown in Sample 5-81.   
+Sample 5-79.
+Forking a 
+blocking inter-
+face.
+initial
+begin
+   bus_status status;
+   event      done;
+   fork
+      begin
+         bfm.read(..., status);
+         -> done;
+      end
+   join_none
+   ...
+end
+Sample 5-80.
+Event-based
+transaction 
+completion
+class bus_trans;
+   enum {READ, WRITE} kind;
+   ...
+   event done;
+   enum {UNKNOWN, OK, ERROR} status = UNKNOWN;
+endclass: bus_trans;
+typedef mailbox #(bus_tr
+===== PDF PAGE 289 =====
+Transaction-Level Interface
+Writing Testbenches using SystemVerilog 267
+Blocking is a 
+special case.
+A blocking transaction is a special case of a nonblocking transac-
+tion. It can be implemented my immediately waiting for the trans-
+action completion indication, as shown in Sample 5-81.
+Supports out-of-
+order execution.
+This transaction completion and status indication mechanism can
+support an out-of-order transaction execution model. Multiple
+transactions can be submitted, either by calling the procedural inter-
+face multiple times1, or by submitting multiple transaction descrip-
+tors in the input mailbox.
+See the VMM. The section titled “Out-of-Order Atomic Execution Model” starting
+on page 182 of the Verification Methodology Manual for System-
+Verilog shows how a vmm_channel can be used to implement non-
+blocking transactions
+Split Transactions
+Transactions 
+may be com-
+posed of sub-
+transactions.
+Many high-performance bus protocols have split transactions. For
+example, a read transaction could be composed of separate address
+and data tenures. The bus master can perform the addre
+===== PDF PAGE 300 =====
+Stimulus and Response
+278 Writing Testbenches using SystemVerilog
+SUMMARY
+Model your clock signals in a module. Be careful about time resolu-
+tion issues, delta cycle alignment and implicit synchronization of
+asynchronous signals.
+Encapsulate repetitive physical-level operations into bus-functional
+tasks. Collect all of the bus-functional tasks for a physical interface
+or protocol into a bus-functional model. Detect concurrent activa-
+tion of bus-functional tasks within the same bus-functional model
+using a semaphore.
+Design an effective transaction-level interface with a suitable trans-
+action completion and status notification mechanism.
+Provide callbacks in bus-functional models and response monitors
+to enable access to symbol-level protocol parameters and inject
+symbol-level errors.
+===== PDF PAGE 301 =====
+Writing Testbenches using SystemVerilog 279
+CHAPTER 6 ARCHITECTING 
+TESTBENCHES
+A testbench need not be a monolithic block. Although Figure 1-1
+shows the testbench as a large thing that surrounds the design under
+verification, it need not be implemented that way. The design is
+also shown in a single block, and it is surely not implemented as a
+single unit. Why should the testbench be any different? Figure 6-1
+depicts the architecture of a generic testbench. In this chapter, I will
+describe how to implement each component.  
+The previous 
+chapter was 
+about low-level 
+testbench com-
+ponents.
+In Chapter 5, we focused on the stimulus and monitoring of the
+low-level signals going into and coming out of the device under
+verification. I showed how to abstract them into transactions using
+bus-functional models. The emphasis was on the stimulus and
+response of interfaces and the need for managing separate execu-
+tion threads underneath a useful transaction-level interface. If you
+Figure 6-1.
+Typical 
+testbench 
+architecture
+Self-Checking
+Design
+under
+Verif.
+Bus
+Funct.
+Model
+Bus
+Funct.
+Model
+
+===== PDF PAGE 312 =====
+Architecting Testbenches
+290 Writing Testbenches using SystemVerilog
+Random Design Configuration
+Randomize the 
+configuration.
+Once you have a descriptor capable of coherently describing any
+possible configuration of your design, why bother specifying it
+manually? You’d probably always be specifying the same configu-
+ration anyway, which is exactly the problem we were trying to
+avoid. If you can generate random instructions, packets or data
+items, why not generate a random device configuration as well? By
+using a different randomly generated device configuration in each
+simulation run, you quickly will cover many more combinations. If
+an unintended correlation between parameters exists, it is likely to
+be exposed. Sample 6-11 shows a randomizable configuration
+descriptor. Because the configuration descriptor is already encapsu-
+lated in a class, all that was required was the use of the rand
+attribute on the class properties modelling the configurable parame-
+ters.
+Add constraints 
+to match limita-
+tions.
+But what about the limitations of your configuration translation
+procedure? If a
+===== PDF PAGE 313 =====
+Design Configuration
+Writing Testbenches using SystemVerilog 291
+your verification harness should support all functions required by
+your testcases.  
+Add constraints 
+to generate sim-
+ple debug con-
+figurations.
+Likewise, a completely random configuration is not likely to be
+useful for the first simulations. In the early stage of a project, a
+design will contain many functional bugs. They will be easier to
+identify and debug if a simple configuration is used. The first simu-
+lations should be executed with constraints on the configuration
+descriptor to generate a simple configuration. Once the design sim-
+ulates successfully, these constraints are removed to increase imme-
+diately the number of configuration combinations that can be
+verified.
+Use functional 
+coverage to 
+identify configu-
+rations that were 
+verified.
+If the device configuration is generated randomly, how do you
+know which configurations you have verified? Simple: A device
+configuration is treated just like a feature of the design. All interest-
+ing and relevant configurations should be identified in the verifica-
+tio
+===== PDF PAGE 318 =====
+Architecting Testbenches
+296 Writing Testbenches using SystemVerilog
+be required in some testcases when it is necessary to synchronize
+traffic patterns to create interesting scenarios. Figure 6-5 shows the
+structure of a testbench using data tagging to verify the example
+switch node design example. 
+Include all nec-
+essary informa-
+tion in the 
+payload to deter-
+mine functional 
+correctness.
+The payload must contain all necessary information to determine if
+a particular packet came out of the appropriate output, in the proper
+sequence and with the appropriate transformation of its control
+information. For example, assume the success criteria is that the
+packets for a given input stream be received in the proper order by
+the proper output port. The payload should contain a unique stream
+identifier, a sequence number and an output port identifier, as
+shown in Figure 6-6. 
+The output monitor needs to verify that the output identifier
+matches its own identifier. It also needs to verify that the sequence
+number is equal to the previously received sequence number in that
+stream plus one, a
+===== PDF PAGE 319 =====
+Self-Checking Testbenches
+Writing Testbenches using SystemVerilog 297
+searched normally, to ensure that the received object is indeed
+expected. For more details on scoreboarding, see “Scoreboarding”
+on page 300.
+Cannot be used 
+within system-
+level context.
+Data tagging assumes that some portion of the stimulus is available
+to be used without interference from the design under verification.
+This may be true for a stand-alone design block. But every payload
+has an ultimate system-level purpose. Once put in a system, the
+payload fields may be used to carry higher-level information. For
+example, the payload bytes in an ethernet frame may carry IP pack-
+ets. If you intend to reuse your block-level self-checking structure
+at the system-level, data tagging may not be an appropriate strategy.
+Reference Models
+You can use a 
+reference model.
+As illustrated in Figure 6-7, the reference model and the design
+under verification are subjected to the same stimulus and their out-
+put is monitored and compared for discrepancies constantly.
+Reference mod-
+els rarely exist.
+The problem with this strat
+===== PDF PAGE 320 =====
+Architecting Testbenches
+298 Writing Testbenches using SystemVerilog
+tures. That only leaves reference models that exist as part of the
+specification.
+It is a popular 
+strategy for pro-
+cessors.
+Some classes of designs are not fully specified on paper. Rather,
+they are specified using an executable model that was used to
+explore architectural and performance trade-offs. Because the
+model is the specification, it is golden by definition. It is the typical
+approach used for general-purpose, digital signal and graphics pro-
+cessors.
+The model need 
+not run concur-
+rently.
+Often, the difficulty of integrating the reference model with the
+design simulation prevents it from being simulated concurrently
+with the design. The output is thus compared in a post-processing
+step, as illustrated in Figure 6-8. The input can be generated exter-
+nally similarly when the reference model includes a suitable data
+generator, as depicted in Figure 6-9. 
+Figure 6-7.
+Using a 
+reference
+model to 
+predict output Design Under Verification Response Comparator Stimulus Generator
+Reference
+Model
+Figure 6-8.
+Exte
+===== PDF PAGE 321 =====
+Self-Checking Testbenches
+Writing Testbenches using SystemVerilog 299
+It is a force 
+behind C-based 
+verification.
+The fact that these reference models are usually implemented in C
+or C++ is a force behind using C or C++ as a simulation language
+for the design and verification. It is thought that by using a common
+language the design and verification can proceed smoothly from
+system-level and architectural-specification down to detailed
+implementation.
+SystemVerilog 
+can interface 
+with C models
+SystemVerilog has a well-defined interface mechanism to C/C++
+models. It is possible to develop a testbench in SystemVerilog that
+uses a reference model written in C or C++. The technicalities of
+integrating such models are beyond the scope of this book.
+Rerefence mod-
+els can be writ-
+ten in 
+SystemVerilog 
+too!
+Reference models are often transaction-level models written as part
+of the architectural exploration of the design specification. It is
+often used to make trade-offs between hardware and software func-
+tions and analyze the overall performance of the system. Because
+this is the area 
+===== PDF PAGE 322 =====
+Architecting Testbenches
+300 Writing Testbenches using SystemVerilog
+It’s not the same 
+as a reference 
+model.
+Isn’t a transfer function the same thing as a reference model?
+Figure 6-10 sure looks like Figure 6-7!1 The answer is no, for sev-
+eral reasons. First, a transfer function does not exist a priori. Sec-
+ond, it is not golden by definition. As simulations will be run and
+errors reported, there will be as many errors in the transfer function
+as in the design itself. Third, a transfer function model does not pre-
+dict the response as accurately as a reference model. When a packet
+or an instruction is sent from the stimulus generator to the transfer
+function, it is transformed then stored into the scoreboard or for-
+warded to the response monitor. The response monitor will have to
+perform more intelligent checks to deal with the uncertainty in the
+transfer function when checking the observed response. With a ref-
+erence model, the response checking is a simple observed-against-
+expected comparison process.
+Scoreboarding
+A scoreboard is 
+a data structure.
+The definition of scorebo
+===== PDF PAGE 323 =====
+Self-Checking Testbenches
+Writing Testbenches using SystemVerilog 301
+time. Some scoreboards are arrays of queues of data items. A score-
+board may be centralized into a single data structure or it may be
+distributed in the comparison functions attached to each output
+monitor. The self-checking structure of a testbench may be com-
+posed of a single scoreboard or of a series of scoreboards daisy-
+chained into one another.
+Use a queue if 
+ordering is 
+important.
+If the design is supposed to maintain the original order of the input
+data stream, the scoreboard is usually implemented using a queue.
+The output produced by a functionally correct design would be
+found, in order, in the queue. If multiple data streams are multi-
+plexed onto a single data stream with no ordering relationship
+between them, use one queue per input stream. Any data item
+received from the design must be found at the head of one of the
+queues. The scoreboard for the example ATM switch node design
+would be composed of four sets of four queues: one set per output
+port, one queue per input port. An ATM cell would be a
