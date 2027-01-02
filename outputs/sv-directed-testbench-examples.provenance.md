@@ -1,0 +1,22 @@
+# Provenance: Examples of good SystemVerilog directed testbenches
+
+- **Date:** 2027-01-02
+- **Rounds:** 1 evidence-gathering round (three parallel researcher streams: authoritative guidance T1, public code examples T2, pitfalls/methodology T3), followed by a verifier citation pass and a reviewer verification pass.
+- **Sources consulted:** 58 numbered sources in the final brief, spanning IEEE Std 1800-2023 (local PDF), Accellera UVM 1.2 User's Guide, Verilator and Questa documentation, cocotb docs, Bergeron/VMM/Spear-Tumbush textbooks, SNUG/DVCon papers (Cummings, Sutherland, Verilab, SVA bind), Doulos guidance, Verification Academy forum threads, and 25 pinned public GitHub files from PULP `axi`/`common_cells`/`register_interface`, OpenHW CVA6, SVUnit, ChipsAlliance VeeR-EL2, lowRISC `uart-16550`/`ibex`, `shravanasangi/uart-tx-rx-systemverilog`, `alexforencich/verilog-uart`, `ZipCPU/wbuart32`, and `freecores/uart16550`. The reviewer additionally re-read the cited primary sources and 60 URLs; 59/60 returned HTTP 200, the IEEE landing page returned 403 to ordinary curl (clause text verified from local PDF).
+- **Sources accepted:** all 58 numbered sources (some individual forum-thread claims remain unverified; see Verification notes). Primary examples: PULP AXI-Lite mailbox TB, PULP `common_cells` CDC TB, CVA6 store-buffer hazard TB, SVUnit APB unit-test example; UART reference: lowRISC `uart-16550` UVM environment.
+- **Sources rejected:** none rejected as fabricated. Discarded along the way: search-snippet-only repositories not confirmed at source; the unlicensed UART repository is cited for patterns only and explicitly marked "do not copy"; JS-only Verification Academy cookbook/Cadence pages and an abstract-only Verification Horizons reset article were not used for decisive claims; forum thread bodies [26–33] returned HTTP 200 but are JavaScript-rendered and were not independently text-verified.
+- **Verification:** PASS WITH NOTES — reviewer verdict on `-cited.md` was "PASS WITH REVISIONS" (0 FATAL, 2 MAJOR, 12 MINOR). Both MAJOR issues were fixed in `-revised.md`: (W1) watchdog citations corrected (PULP common_cells has cycle-counted per-operation timeouts but no global watchdog; VeeR is a cycle-count watchdog; only the personal UART TB [48] demonstrates a simulation-time `#delay` watchdog); (W2) functional-coverage convergence claim corrected (0/7 inspected SV examples contain covergroups/coverpoints; AXI-Lite records only a branch-coverage target). Minor fixes applied: faithful/abridged PDF snippets (Verilab `default clocking`, Cummings declarations), "11 guidelines" phrasing, CVA6 config-derived wording, ibex harness description, SVUnit `LICENSE.txt`, freecores "Verilog (not SystemVerilog)", VMM quote, IEEE/curl process notes, "consensus among cited sources" phrasing, scoped UART generalization, and simulator-dependent exit-status caveat. Residual notes: examples were read statically and not compiled/simulated; `$finish`/`$stop` exit-status behavior was not tested on any simulator and is simulator-dependent; forum-thread claims are single-source process evidence.
+- **Plan:** outputs/.plans/sv-directed-testbench-examples.md
+- **Research files:**
+  - outputs/.plans/sv-directed-testbench-examples-T1.md
+  - outputs/.plans/sv-directed-testbench-examples-T2.md
+  - outputs/.plans/sv-directed-testbench-examples-T3.md
+  - outputs/.plans/sv-directed-testbench-examples-workflow.js
+  - outputs/.drafts/sv-directed-testbench-examples-research-T1.md
+  - outputs/.drafts/sv-directed-testbench-examples-research-T2.md
+  - outputs/.drafts/sv-directed-testbench-examples-research-T3.md
+  - outputs/.drafts/sv-directed-testbench-examples-draft.md
+  - outputs/.drafts/sv-directed-testbench-examples-cited.md
+  - outputs/.drafts/sv-directed-testbench-examples-verification.md
+  - outputs/.drafts/sv-directed-testbench-examples-revised.md (final candidate; copied to `outputs/sv-directed-testbench-examples.md`)
+- **Notes:** A verification notes section from the cited draft (URL/DOI cross-check details and removed-claim log) was dropped from the final deliverable; it remains in `outputs/.drafts/sv-directed-testbench-examples-cited.md`.

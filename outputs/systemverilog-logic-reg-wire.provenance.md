@@ -1,0 +1,10 @@
+# Provenance: SystemVerilog `logic`, `reg`, and `wire`
+
+- **Date:** 2027-01-01
+- **Rounds:** 1 (direct search; no subagent rounds)
+- **Sources consulted:** 3 primary/secondary categories — IEEE Std 1800-2023 (local PDF, clauses 6.5, 6.6.1, 6.7, 6.7.1, 6.8, 6.11, 6.11.2, 22.8, 23.2.2.3, 23.3.3.2, 23.3.3.3); Electronics Stack Exchange question 331393 (question + 2 answers via API 2.3); Sutherland HDL SNUG 2013 paper ("Synthesizable SystemVerilog"). Plus 7 web search queries for orientation.
+- **Sources accepted:** IEEE Std 1800-2023 (normative basis); Stack Exchange Q&A (corroboration; historical 2004 claim marked unverified); Sutherland 2013 (secondary synthesis corroboration).
+- **Sources rejected:** Direct plain HTML fetch of the Stack Exchange page returned HTTP 403 (Cloudflare bot check), so it was accessed through the Stack Exchange API and then successfully loaded via the BetterWright browser after the Cloudflare challenge cleared; direct fetch of VerilogPro article and IEEE standards landing page (bot-blocked/403, not used as evidence); Sutherland "logic vs wire" paper title search results that did not resolve to a confirmed PDF.
+- **Verification:** PASS WITH NOTES — primary standard clauses read from the local PDF; Stack Exchange question/answers loaded via API 2.3 and independently in the BetterWright browser (Cloudflare challenge cleared; page text and author match API); Sutherland PDF HTTP 200; not run: simulation/lint/synthesis tests and independent check of the 2004 history claim. Earlier chat claim that `input logic` was a variable port was corrected against IEEE 1800-2023 §23.2.2.3.
+- **Plan:** outputs/.plans/systemverilog-logic-reg-wire.md
+- **Research files:** outputs/.drafts/systemverilog-logic-reg-wire-research-direct.md, outputs/.drafts/systemverilog-logic-reg-wire-draft.md, outputs/.drafts/systemverilog-logic-reg-wire-cited.md, outputs/.drafts/systemverilog-logic-reg-wire-verification.md, /tmp/sv2023.txt, /tmp/ports_sec.txt, /tmp/conn_sec.txt, /tmp/se_answers.txt, /tmp/synth_sv.txt
